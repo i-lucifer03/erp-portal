@@ -1135,7 +1135,14 @@ function shareSpecWA(uniKey, specName){
 }
 
 /* ============ INIT ============ */
-(function init(){
+function routeFromHash(){
+  var h=(window.location.hash||'').replace('#','');
+  var map={'dashboard':'dashboard','courses':'courses','compare':'compare','universities':'universities','specs':'specs','specializations':'specializations','brochures':'brochures','leads':'leads','whatsapp':'whatsapp','guide':'guide'};
+  if(map[h]) showView(map[h]);
+}
+window.addEventListener('hashchange',routeFromHash);
+
+function init(){
  var fu=document.getElementById('fUni'); Object.keys(UNIS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=UNIS[k].name; fu.appendChild(o); });
  var su=document.getElementById('specDetailUni'); if(su){ Object.keys(SPECIALIZATIONS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=SPECIALIZATIONS[k].university; su.appendChild(o); }); }
  document.getElementById('globalSearch').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('fText').value=e.target.value; showView('courses'); renderCourses(); } });
@@ -1148,7 +1155,13 @@ function shareSpecWA(uniKey, specName){
  document.getElementById('specCareerFilter')?.addEventListener('change',renderSpecializations);
  applySettingsUI(); renderDashboard(); renderUniversities(); renderCourses(); renderCompare(); renderSpecs(); renderSpecDetails(); renderBrochures(); fillLeadCourses(); renderLeads(); renderTemplates(); renderRules(); updateCounts();
  renderSpecializations();
-})();
+ routeFromHash();
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 </body>
 </html>
