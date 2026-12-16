@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shadcn-components.css">
+<title>Higher Education ERP Portal — Course Shortlisting, Counselling & WhatsApp</title>
+<style>
+:root{
+  /* Base - shadcn HSL variables */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  /* Primary - oxblood/brick for trust */
+  --primary: 358 72% 32%;
+  --primary-foreground: 0 0% 98%;
+  --primary-hover: 358 72% 26%;
+
+  /* Secondary - warm neutral */
+  --secondary: 36 25% 94%;
+  --secondary-foreground: 24 10% 15%;
+
+  /* Muted */
+  --muted: 36 25% 94%;
+  --muted-foreground: 24 5.4% 46%;
+
+  /* Accent - deep green for actions */
+  --accent: 155 65% 25%;
+  --accent-foreground: 0 0% 98%;
+
+  /* Destructive */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  /* Border/Input */
+  --border: 36 15% 88%;
+  --input: 36 15% 88%;
+  --ring: 358 72% 32%;
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222.2 84% 4.9%;
+  --sidebar-primary: 358 72% 32%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 36 25% 94%;
+  --sidebar-accent-foreground: 24 10% 15%;
+  --sidebar-border: 36 15% 88%;
+  --sidebar-ring: 358 72% 32%;
+
+  /* Legacy aliases for backward compat */
+  --paper:#f7f3ea; --paper2:#fffdf7; --ink:#1c2b3a; --ink2:#43536b; --mut:#6d7a89;
+  --rule:#d8d2c2; --rule2:#c8c0aa; --ox:#8c3b2e; --oxd:#6e2b20; --green:#1e6b4a;
+  --navy:#1c2b3a; --navy2:#24374c; --wash:#ece5d3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans",-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.55}
+a{color:#20507a;text-decoration-thickness:1px;text-underline-offset:2px}
+::selection{background:#e8dcc0}
+.topbar{background:var(--paper2);color:var(--ink);padding:14px 22px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:3px double var(--rule2);position:sticky;top:0;z-index:20}
+.logo{font-family:Fraunces,Georgia,"Times New Roman",serif;font-size:22px;font-weight:600;letter-spacing:.1px}
+.logo span{color:var(--ox)}
+.topbar .sub{font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.topbar input{padding:8px 11px;border:1px solid var(--rule2);border-radius:2px;background:#fff;font-size:14px;min-width:210px;font-family:inherit}
+.btn{border:1px solid var(--ink);border-radius:2px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--ink);color:#fdfbf5;font-family:inherit}
+.btn:hover{background:var(--navy2)}
+.btn.sec{background:var(--paper2);color:var(--ink);border:1px solid var(--rule2)}
+.btn.sec:hover{background:var(--wash)}
+.btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wa:hover{background:#18573c}
+.btn.dark{background:var(--ink);color:#fdfbf5}
+.btn.sm{padding:5px 10px;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 62px)}
+.side{width:228px;background:var(--paper2);border-right:1px solid var(--rule);padding:22px 0;flex-shrink:0}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--ink2);padding:9px 20px;border-radius:0;font-size:14px;cursor:pointer;font-family:inherit}
+.side button:hover{background:var(--wash);color:var(--ink)}
+.side button.on{background:none;border-left-color:var(--ox);color:var(--ink);font-weight:700}
+.side .hint{font-size:12px;line-height:1.65;color:var(--mut);padding:18px 20px;border-top:1px solid var(--rule);margin-top:14px}
+.main{flex:1;padding:30px 34px 40px;max-width:1180px;margin:0 auto;width:100%}
+.view{display:none}.view.on{display:block}
+h1{font-family:Fraunces,Georgia,serif;font-size:31px;line-height:1.18;font-weight:600;margin:2px 0 10px;color:var(--ink);max-width:22em}
+h2{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--rule)}
+h3{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.lead{color:var(--ink2);line-height:1.65;max-width:44em;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0;margin-top:16px;border:1px solid var(--rule);background:var(--paper2)}
+.card{background:var(--paper2);border:0;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);border-radius:0;padding:20px 22px}
+.card p{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.04em;padding:3px 8px;border:1px solid var(--rule2);border-radius:2px;background:#fff;color:var(--ink);margin:2px 4px 2px 0}
+.badge.g{background:#eef3ec;border-color:#b9cdb4;color:#24513a}
+.badge.o{background:#f8efe2;border-color:#ddc9a4;color:#7a5514}
+.badge.r{background:#f9ece8;border-color:#dfb3a6;color:#7c2d1d}
+.fee{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;color:var(--ink)}
+.fee small{font-size:12.5px;color:var(--mut);font-weight:400;font-family:"Public Sans",sans-serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.filters{background:var(--paper2);border:1px solid var(--rule);border-radius:0;padding:16px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.filters label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:5px}
+.filters select,.filters input{padding:8px 10px;border:1px solid var(--rule2);border-radius:2px;font-size:14px;min-width:150px;background:#fff;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--rule);background:var(--paper2);margin:18px 0 6px}
+.stat{background:var(--paper2);border-right:1px solid var(--rule);padding:16px 18px}
+.stat:last-child{border-right:0}
+.stat b{font-family:Fraunces,Georgia,serif;font-size:25px;font-weight:600;color:var(--ink);display:block}
+.stat span{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;background:var(--paper2);font-size:13.5px}
+th,td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+th{background:var(--wash);color:var(--ink);font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.tblwrap{overflow:auto;border:1px solid var(--rule);background:var(--paper2);margin-top:12px}
+input[type=text],input[type=tel],input[type=email],input[type=number],select.ta,textarea{width:100%;padding:9px 11px;border:1px solid var(--rule2);border-radius:2px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+form .f{margin-bottom:13px}form label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.side{display:none}.two{grid-template-columns:1fr}.main{padding:20px 16px 32px}h1{font-size:26px}}
+.shot{box-shadow:inset 3px 0 0 var(--ox)}
+.chat{background:#e7e0cd;border:1px solid var(--rule2);border-radius:2px;padding:16px;max-width:480px}
+.bub{background:#fffdf7;border:1px solid var(--rule);border-radius:2px;padding:10px 12px;margin:8px 0;max-width:88%;font-size:13.5px;line-height:1.6;white-space:pre-line}
+.bub.me{background:#e4efe4;border-color:#b9cdb4;margin-left:auto}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:7px 14px;font-size:13.5px;margin-top:8px}
+.kv b{color:var(--mut);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.note{background:#fbf6e8;border:1px solid var(--rule2);border-left:3px solid var(--ox);border-radius:0;padding:14px 16px;font-size:13.5px;line-height:1.65;color:#4a3d22;margin-top:18px}
+.bar{height:8px;background:#e9e2cf;border:1px solid var(--rule);border-radius:0}.bar i{display:block;height:100%;background:var(--ox)}
+.small{font-size:12.5px;color:var(--mut);line-height:1.6}
+.footer{color:var(--mut);font-size:12px;line-height:1.7;margin:34px 0 8px;border-top:1px solid var(--rule);padding-top:16px}
+code{background:var(--wash);padding:1px 6px;border-radius:2px;font-size:12px;font-family:"IBM Plex Mono",monospace}
+pre{background:var(--navy);color:#e8e2cf;padding:16px;border-radius:2px;overflow:auto;font-size:12.5px;line-height:1.65;white-space:pre-wrap;font-family:"IBM Plex Mono",monospace}
+ol,ul{line-height:1.65}
+
+/* === Accordion === */
+.accordion-item { border: 1px solid hsl(var(--border)); border-radius: var(--radius); overflow: hidden; margin-bottom: 0.5rem; }
+.accordion-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1rem 1.25rem; font-size: 0.9375rem; font-weight: 500; color: hsl(var(--foreground)); background: hsl(var(--card)); border: none; cursor: pointer; font-family: inherit; text-align: left; }
+.accordion-trigger:hover { background: hsl(var(--accent) / 0.05); }
+.accordion-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; transition: transform 0.2s ease; color: hsl(var(--muted-foreground)); }
+.accordion-trigger[aria-expanded="true"] .accordion-icon { transform: rotate(180deg); }
+.accordion-content { overflow: hidden; padding: 0 1.25rem; transition: padding 0.2s ease, max-height 0.2s ease; max-height: 0; }
+.accordion-content[data-state="open"] { padding: 1.25rem; max-height: 500px; }
+.accordion-content-inner { color: hsl(var(--muted-foreground)); line-height: 1.7; }
+
+@media(max-width:820px){#mobileNavWrap{display:block!important;margin-bottom:14px}}
+</style>
+<script src="specializations.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="logo" id="brandName"><span>Your Institute</span> — HigherEd ERP</div><div class="sub">Course shortlisting and counselling for online degrees — January 2027 intake</div></div>
+  <span style="flex:1"></span>
+  <input id="globalSearch" type="text" placeholder="Search MBA, MCA, BBA, fees…">
+  <button class="btn sec sm" onclick="showView('courses')">Shortlist (<span id="shortCount">0</span>)</button>
+  <button class="btn wa sm" onclick="openSettings()">WhatsApp settings</button>
+</div>
+<div class="layout">
+  <nav class="side">
+    <button data-v="dashboard" class="on" onclick="showView('dashboard')">Dashboard</button>
+    <button data-v="courses" onclick="showView('courses')">Courses &amp; Shortlist</button>
+    <button data-v="compare" onclick="showView('compare')">Compare Shortlist</button>
+    <button data-v="universities" onclick="showView('universities')">Why Choose — Universities</button>
+    <button data-v="specs" onclick="showView('specs')">MBA Specialisations &amp; Salaries</button>
+    <button data-v="specializations" onclick="showView('specializations')">Specialisations Detail</button>
+    <button data-v="brochures" onclick="showView('brochures')">Brochures (Jan 2027)</button>
+    <button data-v="leads" onclick="showView('leads')">Leads &amp; Counselling CRM</button>
+    <button data-v="whatsapp" onclick="showView('whatsapp')">WhatsApp Centre</button>
+    <button data-v="guide" onclick="showView('guide')">Publish on GitHub Pages</button>
+    <div class="hint">Data source: <b>Copy of Brahamastra.xlsx</b> (CU / Shoolini / Uttaranchal / Galgotias fee sheets) + <b>Degree Jan 2027 Brochures</b> zip. Fees are indicative — always re-check the official university page before quoting a student.<br><br>Branding is a placeholder — change it in WhatsApp Settings.</div>
+  </nav>
+
+  <main class="main">
+<div style="display:none" id="mobileNavWrap"><label style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6d7a89">Section</label><select id="mobileNav" onchange="showView(this.value)" style="width:100%;padding:9px;border:1px solid #c8c0aa;border-radius:2px;background:#fff;font-family:inherit"><option value="dashboard">Dashboard</option><option value="courses">Courses &amp; Shortlist</option><option value="compare">Compare Shortlist</option><option value="universities">Why Choose - Universities</option><option value="specs">MBA Specialisations &amp; Salaries</option><option value="specializations">Specialisations Detail</option><option value="brochures">Brochures (Jan 2027)</option><option value="leads">Leads &amp; Counselling CRM</option><option value="whatsapp">WhatsApp Centre</option><option value="guide">Publish on GitHub Pages</option></select></div>
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view on">
+    <h1>Choosing an online degree, with the paperwork shown</h1>
+    <p class="lead">This ERP shortlists UGC-DEB entitled online programmes from <b>16 universities from your Jan-2027 zip</b> - Chandigarh, Shoolini, Uttaranchal, Galgotias, Amity, LPU, Manipal Jaipur, Sikkim Manipal, GLA, UPES, NMIMS, VGU, DSU, Arka Jain, Bharati Vidyapeeth and DY Patil, shows accreditation / NAAC / NIRF &amp; fees side-by-side, attaches the Jan-2027 brochure for every course, captures the enquiry, and follows up on WhatsApp with welcome messages and keyword auto-replies.</p>
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="uniCards"></div>
+    <h2>How the counselling flow works</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Shortlist</h3><p>Filter by university, level and budget. Shortlist the courses that fit, then compare up to four side by side — total fee, semester fee, eligibility and accreditation on one table.</p></div>
+      <div class="card"><h3>2. Guide</h3><p>For each university: UGC-DEB entitlement, NAAC grade, NIRF band, LMS, live-class pattern, career assistance and loan partners. The question answered here is <i>why this university, why this course</i>.</p></div>
+      <div class="card"><h3>3. Follow up on WhatsApp</h3><p>One click shares the shortlist, brochure and apply link. A welcome message goes out when an enquiry is saved, and the auto-reply rules answer keywords such as <b>Fees</b>, <b>MBA</b> and <b>Apply</b>.</p></div>
+      <div class="card"><h3>4. Track the enquiry</h3><p>The enquiry form feeds a lead table with status from New to Enrolled. Export to CSV for the calling sheet. Works without a backend to begin with.</p></div>
+    </div>
+    <div class="note"><b>Online vs offline — talk track for counsellors (from your sheet):</b> learn from anywhere + recorded lectures, keep earning while studying, no hostel/relocation cost, UGC-recognised online degrees are equivalent to conventional degrees for eligible programmes, apply learning at work immediately, and access top universities without moving city. Offline still wins for full-time campus life, labs and face-to-face networking — recommend honestly by student profile.</div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="view-courses" class="view">
+    <h1>Courses &amp; Shortlist</h1>
+    <p class="lead">Fees below are the payable totals from your Jan-2027 sheets (CU: lump-sum <i>with</i> Early-Bird Discount; Shoolini: loanable/opt-out total; Galgotias: total incl. registration + exam + alumni; Uttaranchal: final fee after discount). Click <b>Brochure</b> for the PDF in this portal’s <code>brochures/</code> folder, <b>Apply</b> for the official university site.</p>
+    <div class="filters">
+      <div><label>Search</label><input id="fText" type="text" placeholder="MBA, Data Science, Marketing…"></div>
+      <div><label>University</label><select id="fUni"><option value="">All 16 universities</option></select></div>
+      <div><label>Level</label><select id="fLevel"><option value="">UG + PG</option><option>UG</option><option>PG</option></select></div>
+      <div><label>Max total fee (₹)</label><input id="fFee" type="number" placeholder="e.g. 120000" style="min-width:160px"></div>
+      <button class="btn dark" onclick="renderCourses()">Filter</button>
+      <button class="btn sec" onclick="clearFilters()">Clear</button>
+      <button class="btn wa" onclick="shareShortlistWA()">WhatsApp my shortlist (<span id="shortCount2">0</span>)</button>
+    </div>
+    <div class="grid" id="courseGrid"></div>
+    <div id="noCourses" class="note" style="display:none">No course matches. Increase the budget or clear filters.</div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="view-compare" class="view">
+    <h1>Compare shortlisted courses</h1>
+    <p class="lead">Shortlist from Courses, then tick “Compare” on cards. Up to 4 courses compared here — fees, per-semester fee, duration, eligibility, accreditation and brochure/apply links in one table to discuss on the call / WhatsApp.</p>
+    <div id="compareWrap"></div>
+  </section>
+
+  <!-- UNIVERSITIES -->
+  <section id="view-universities" class="view">
+    <h1>Why choose each university?</h1>
+    <p class="lead">Accreditation first — it decides whether the degree is valid for government jobs, higher studies and abroad evaluation. All universities below are <b>UGC-recognised universities whose online programmes are entitled under UGC-DEB</b> (verify the current entitlement list at deb.ugc.ac.in before each intake).</p>
+    <div class="grid" id="uniDetail"></div>
+    <h2>Accreditation at a glance</h2>
+    <div class="tblwrap"><table id="accredTable"></table></div>
+    <div class="note"><b>Eligibility (general):</b> UG — 10+2 pass from a recognised board (many programmes ask ~40–50%; BCA/MCA often need Mathematics). PG — Bachelor’s degree from a recognised university (~50% for MBA/MCA/MSc; masters in Arts/Commerce follow UGC norms with 5% relaxation for reserved categories). Final-year students are usually eligible to apply with provisional documents — confirm per brochure. <b>Degree certificate:</b> for entitled programmes the online degree is the same degree as the regular programme (no “online” written on it) — another reason to quote only UGC-DEB entitled courses.</div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="view-specs" class="view">
+    <h1>MBA specialisations — why choose, eligibility, careers &amp; salaries</h1>
+    <p class="lead">Detailed specialisation paths from official university sources — for every specialisation you get <b>why choose it</b>, <b>who is eligible</b>, the <b>career paths</b> it opens, total fee and duration. Use it to move the conversation from “which university?” to “which career?”, then cross-check salary expectations in the table below.</p>
+    <div class="filters">
+      <div><label>Search specialisation / role / why-choose</label><input id="specDetailSearch" type="text" placeholder="Analytics, HR, Finance…" oninput="renderSpecDetails()"></div>
+      <div><label>University</label><select id="specDetailUni" onchange="renderSpecDetails()"><option value="">All 16 universities</option></select></div>
+      <button class="btn sec" onclick="clearSpecDetails()">Clear</button>
+    </div>
+    <p class="small" id="specDetailCount"></p>
+    <div class="grid" id="specDetailGrid"></div>
+    <div id="noSpecDetails" class="note" style="display:none">No specialisation matches. Clear the search or choose another university.</div>
+    <h2>Salary outlook by specialisation</h2>
+    <p class="lead">From your <b>BBAMBA</b> sheet — salary ranges are indicative India figures from the sheet (entry → experienced), varying by employer, city and skills.</p>
+    <div class="filters"><div><label>Search specialisation / role / company</label><input id="specSearch" type="text" placeholder="Analytics, HR, Finance…" oninput="renderSpecs()"></div></div>
+    <div class="tblwrap"><table id="specTable"></table></div>
+    <div class="note"><b>Value-building talk track (your sheet):</b> pick a growing field (CAGR/demand), become a specialist early (first-mover advantage), and judge ROI by career value vs total cost — e.g. a working learner who keeps earning ₹35,000/month while studying recovers a ₹1–1.5 lakh online MBA far faster than a career-break route. Pair the degree with projects/certifications to stand out.</div>
+  </section>
+
+  <!-- SPECIALIZATIONS DETAIL -->
+  <section id="view-specializations" class="view">
+    <h1>MBA Specialisations — Why Choose, Eligibility &amp; Careers</h1>
+    <p class="lead">Explore every specialisation across 16 universities. See why choose, eligibility, career paths, and fees — all from official university sources.</p>
+    
+    <div class="filters">
+      <div><label>Search</label><input id="specSearch2" type="text" placeholder="Marketing, Finance, AI…" oninput="renderSpecializations()"></div>
+      <div><label>University</label><select id="specUniFilter"><option value="">All 16</option></select></div>
+      <div><label>Career Focus</label><select id="specCareerFilter"><option value="">All</option><option>Marketing</option><option>Finance</option><option>Tech/AI</option><option>Healthcare</option><option>Operations</option><option>HR</option></select></div>
+    </div>
+    
+    <div id="specsAccordion" class="accordion"></div>
+  </section>
+
+  <!-- BROCHURES -->
+  <section id="view-brochures" class="view">
+    <h1>Jan-2027 brochures</h1>
+    <p class="lead">Every PDF from your <b>Degree Jan 2027 Brochures</b> zip for every university in your zip, kept in the portal’s <code>brochures/</code> folder so GitHub Pages serves them with the site. Only Shoolini's brochures (92-214 MB each) exceed GitHub's 100 MB per-file limit and are therefore not included in the upload zip. Compress each file below 90 MB, or host them on Google Drive and replace the links, before pushing.</p>
+    <div id="brochureList"></div>
+  </section>
+
+  <!-- LEADS -->
+  <section id="view-leads" class="view">
+    <h1>Leads &amp; counselling CRM</h1>
+    <p class="lead">Save the enquiry, open the WhatsApp welcome, and track its status. Leads are saved in this browser (localStorage when available) — export CSV for backup / tele-caller sheets. For a team version, connect the Phase-2 backend in the master prompt (Google Sheet / CRM / WhatsApp Cloud API).</p>
+    <div class="two">
+      <form class="card" id="leadForm" onsubmit="addLead(event)">
+        <h3>New enquiry</h3>
+        <div class="f"><label>Student name *</label><input required id="lName" type="text"></div>
+        <div class="f"><label>WhatsApp number (10-digit) *</label><input required id="lPhone" type="tel" pattern="[0-9]{10}" placeholder="9876543210"></div>
+        <div class="f"><label>Email</label><input id="lEmail" type="email"></div>
+        <div class="f"><label>Interested course</label><select id="lCourse"></select></div>
+        <div class="two">
+          <div class="f"><label>City / State</label><input id="lCity" type="text"></div>
+          <div class="f"><label>Current status</label><select id="lEdu"><option>Working professional</option><option>Fresh graduate</option><option>Student (UG)</option><option>Career-break / homemaker</option><option>Business owner</option></select></div>
+        </div>
+        <div class="f"><label>Counsellor note (budget, concern, callback time)</label><textarea id="lNote" rows="3"></textarea></div>
+        <button class="btn wa" type="submit">Save lead and open WhatsApp welcome</button>
+      </form>
+      <div class="card">
+        <h3>11-point call pitch checklist</h3>
+        <p>From your Value Building Points sheet — tick mentally on every call:</p>
+        <ol style="font-size:13.5px;line-height:1.7;color:#33475e;margin:6px 0 0 16px">
+          <li>Opening &amp; introduction, reason for call</li><li>Recap previous discussion + consent</li>
+          <li>Rapport building, pace &amp; clarity</li><li>Need identification (goal, motivation)</li>
+          <li>In-depth profiling &amp; concerns</li><li>Budget &amp; payment-preference probing</li>
+          <li>University &amp; product pitch (USP, accreditation)</li><li>Objection handling (open questions)</li>
+          <li>Fees, scholarship &amp; ROI discussion</li><li>Urgency (intake deadline, EBD) &amp; closing</li>
+          <li>Next step: definite callback time + action</li>
+        </ol>
+        <div class="row"><button class="btn sec sm" onclick="exportLeads()">Export leads as CSV</button><button class="btn sec sm" onclick="clearLeads()">Clear all leads</button></div>
+      </div>
+    </div>
+    <div class="tblwrap"><table id="leadTable"></table></div>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section id="view-whatsapp" class="view">
+    <h1>WhatsApp Centre: sharing, welcome messages and auto-replies</h1>
+    <p class="lead">Three layers: <b>(1) Click-to-chat now</b> — no API needed, works from this page via <code>wa.me</code> links. <b>(2) Auto-reply simulator</b> — test keyword rules below before going live. <b>(3) Real automation</b> — connect WhatsApp Business Cloud API (Meta) / a BSP like AiSensy, Wati or Interakt using the blueprint — then welcome messages, fee brochures and follow-ups send automatically.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Auto-reply simulator</h3>
+        <div class="chat" id="chatBox">
+          <div class="bub">Welcome to <span class="inst">Your Institute</span>. Reply with a keyword: <b>MBA</b>, <b>Fees</b>, <b>Brochure</b>, <b>Apply</b>, <b>Scholarship</b> or type your course (e.g. “BCA”).</div>
+        </div>
+        <div class="row"><input id="chatIn" type="text" placeholder="Type a student message… e.g. MBA fees?" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')simSend()"><button class="btn wa" onclick="simSend()">Send</button></div>
+        <p class="small">Simulator runs the same keyword rules you edit on the right. In production the WhatsApp API receives the message and replies identically — 24×7, even at midnight.</p>
+      </div>
+      <div class="card">
+        <h3>Settings (saved in your browser)</h3>
+        <div class="f"><label>Institute / brand name</label><input id="sBrand" type="text" value="Your Institute"></div>
+        <div class="f"><label>Counsellor name</label><input id="sCounsellor" type="text" value="Counsellor"></div>
+        <div class="f"><label>WhatsApp number (with country code, digits only)</label><input id="sPhone" type="text" value="919876543210" placeholder="919876543210"></div>
+        <button class="btn dark" onclick="saveSettings()">Save settings</button>
+        <h3 style="margin-top:18px">Auto-reply rules <span class="small">(keyword → reply; edit freely)</span></h3>
+        <div id="ruleList"></div>
+        <div class="two" style="margin-top:8px"><input id="rKey" type="text" placeholder="Keyword e.g. fees"><input id="rVal" type="text" placeholder="Reply text…"></div>
+        <div class="row"><button class="btn sec sm" onclick="addRule()">+ Add rule</button></div>
+      </div>
+    </div>
+    <h2>Message templates — tap to send on WhatsApp</h2>
+    <div class="grid" id="templates"></div>
+    <h2>Go-live automation blueprint (Phase 2, ~1 day with a BSP)</h2>
+    <div class="card">
+      <div class="kv">
+        <b>Option A — No-code BSP (fastest)</b><span>AiSensy / Wati / Interakt / Gupshup: connect your WhatsApp Business number, create a chatbot with the keyword rules above, upload templates (Welcome, Fee details, Brochure, Payment reminder), and trigger “Welcome + brochures” when a lead is created (webhook / Google Sheet).</span>
+        <b>Option B — Meta Cloud API (developer)</b><span>Meta for Developers → WhatsApp → Cloud API: get <code>phone_number_id</code> + token, receive <code>messages</code> webhook events, match keywords in your backend (or serverless function), reply with template/text messages. Store leads in Sheets/CRM; auto-send follow-ups Day 1 / Day 3 / Day 7 if no reply.</span>
+        <b>Golden rules</b><span>Use approved templates for business-initiated messages, reply within the 24-hour customer-service window freely, never bulk-spam personal numbers, and always keep a human counsellor one tap away (“Reply CALL for a callback”).</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="view-guide" class="view">
+    <h1>Publishing this portal on GitHub Pages</h1>
+    <p class="lead">Free hosting, no server to maintain. You need only a free GitHub account. The site address will look like <code>yourname.github.io/erp-portal/</code>.</p>
+    <div class="card">
+      <ol style="line-height:1.8;font-size:14.5px;color:#22374f">
+        <li>Go to <b>github.com → Sign up</b> (free).</li>
+        <li>Click <b>+ → New repository</b>. Name it e.g. <code>erp-portal</code>. Keep it <b>Public</b>. Click <b>Create repository</b>.</li>
+        <li>On the repo page click <b>uploading an existing file</b>. Upload <code>index.html</code> and the <code>brochures/</code> folder (drag the whole folder in). <i>Before uploading:</i> compress Shoolini's brochures (see Brochures tab) so no file exceeds 100 MB.</li>
+        <li>Click <b>Commit changes</b>.</li>
+        <li>Go to <b>Settings → Pages</b> (left menu). Under “Build and deployment” choose <b>Deploy from a branch → Branch: main → /(root) → Save</b>.</li>
+        <li>Wait ~1 minute, refresh — GitHub shows <b>“Your site is live at …”</b>. Open it, test a brochure link and a WhatsApp button on your phone.</li>
+        <li><b>Updating:</b> edit <code>index.html</code> here in the repo (pencil icon) or re-upload the file — the live site updates automatically. Add new brochures into <code>brochures/cu/</code> etc. keeping the same file names.</li>
+        <li><b>Custom domain (optional, later):</b> Settings → Pages → Custom domain — point your domain’s CNAME to <code>yourname.github.io</code>.</li>
+      </ol>
+      <p class="small">Tip: GitHub Pages sites are public read-only pages — perfect for a student-facing shortlist + WhatsApp click-to-chat. Keep student personal data (leads) in the CRM/WhatsApp backend from Phase 2, not in the public repo.</p>
+    </div>
+    <h2>Folder structure to upload</h2>
+    <pre>erp-portal/
+├── index.html            ← this portal (all pages in one file)
+└── brochures/
+    ├── cu/               ← Chandigarh University PDFs
+    ├── shoolini/         ← Shoolini PDFs (compress >90 MB files first)
+    ├── uu/               ← Uttaranchal University PDFs
+    └── galgotias/        ← Galgotias University PDFs</pre>
+  </section>
+
+  <p class="footer">Sources: fees &amp; comparison from “Copy of Brahamastra.xlsx” (CU Fees, SU Fees Jan-2027, GUUU, Uni-Comp, BBAMBA, Online vs Offline, Value Building Points sheets); brochures from “Degree Jan 2027 Brochures” zip. Accreditation/UGC-DEB/NAAC/NIRF &amp; official links cross-checked against university official portals and UGC-DEB / NIRF listings — re-verify each intake before quoting students. This is a counselling aid, not an official university admission page.</p>
+  </main>
+</div>
+
+<div id="settingsModal" style="display:none;position:fixed;inset:0;background:rgba(10,25,45,.55);z-index:50;padding:20px">
+  <div class="card" style="max-width:520px;margin:8vh auto">
+    <h3>Portal settings</h3>
+    <p class="small">Used in WhatsApp messages &amp; branding. Saved only in your browser.</p>
+    <div class="f"><label>Institute / brand name</label><input id="mBrand" type="text"></div>
+    <div class="f"><label>Counsellor name</label><input id="mCounsellor" type="text"></div>
+    <div class="f"><label>WhatsApp number (country code + number)</label><input id="mPhone" type="text" placeholder="919876543210"></div>
+    <div class="row"><button class="btn dark" onclick="saveFromModal()">Save</button><button class="btn sec" onclick="document.getElementById('settingsModal').style.display='none'">Close</button></div>
+  </div>
+</div>
+
+<script>
+/* ============ STORAGE (guarded: works in artifacts & GitHub Pages) ============ */
+var MEM={};
+function store(k,v){ if(v===undefined){ try{var x=localStorage.getItem(k); return x?JSON.parse(x):null;}catch(e){ return MEM[k]||null; } } try{localStorage.setItem(k,JSON.stringify(v));}catch(e){MEM[k]=v;} }
+function brand(){ return store('erp_brand')||'Your Institute'; }
+function counsellor(){ return store('erp_counsellor')||'Counsellor'; }
+function waNum(){ return (store('erp_phone')||'919876543210').replace(/[^0-9]/g,''); }
+function inr(n){ return '₹'+Number(n).toLocaleString('en-IN'); }
+function waLink(text,phone){ var u='https://wa.me/'+(phone?phone.replace(/[^0-9]/g,''):waNum())+'?text='+encodeURIComponent(text); return u; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+/* ============ DATA — from Brahamastra.xlsx ============ */
+var UNIS={
+ cu:{id:'cu',name:'Chandigarh University Online',short:'CU Online',city:'Mohali, Punjab',color:'#0f2a44',
+   naac:'NAAC A+',ugc:'UGC 2(f) recognised • UGC-DEB entitled (online)',nirf:'NIRF 2025: Rank 19 (University category)',
+   site:'https://www.cuchd.in/',apply:'https://cuonline.co.in/',lms:'CU Online LMS (live + recorded)',
+   usp:'One of India’s largest private universities; industry-certified programmes — MBA with PwC & PMI certification, Business Analytics with KPMG, Microsoft-aligned BBA/BCA/MCA, Gen-AI programmes. Strong choice if the student wants brand + industry certificate + wide programme range.',
+   career:'Placement support, internship & industry-project assistance via CU placement ecosystem',
+   loan:'EMI / loan assistance (check current partners on apply page)',reg:'₹1,000 prospectus/registration (select UG programmes)'},
+ shoolini:{id:'shoolini',name:'Shoolini University Online',short:'Shoolini Online',city:'Solan, Himachal Pradesh',color:'#5b3a1e',
+   naac:'NAAC A+',ugc:'UGC recognised • UGC-DEB entitled (online)',nirf:'NIRF: Rank ~69–70 (University category)',
+   site:'https://www.shooliniuniversity.edu/',apply:'https://shoolini.online/',lms:'Sikandar LMS • proctored internal + external exams',
+   usp:'Only university in this set with a Pay-After-Placement option for MBA/BBA/BCA/MCA — pay the balance fee only after placement (terms apply, verify current split). Research-led university claiming 400+ approved patents; Himachal scholarship 25% for HP students (per sheet).',
+   career:'Pay-After-Placement + placement assistance, resume & interview prep',
+   loan:'Fibe and other education-loan partners',reg:'₹500 application fee'},
+ uu:{id:'uu',name:'Uttaranchal University Online',short:'Uttaranchal Online',city:'Dehradun, Uttarakhand',color:'#14452f',
+   naac:'NAAC A+',ugc:'UGC 2(f) & 12(B) • UGC-DEB entitled (online)',nirf:'NIRF: listed in ranked bands (Management/University — verify latest year)',
+   site:'https://www.uuttaranchal.ac.in/',apply:'https://www.uuttaranchal.ac.in/',lms:'Uttaranchal University e-Learning Portal • live weekend/evening classes',
+   usp:'NAAC A+ university from Dehradun with industry-focused curriculum, practical assignments & real business case studies; transparent semester-wise fee table with No-Cost EMI via Fibe/Propelld (Fibe: first EMI Yes, no processing fee per sheet). Good value-for-money pick for North-India students.',
+   career:'Placement support, interview prep & resume building',
+   loan:'Fibe (no PF, first EMI Yes) • Propelld (PF ₹999)',reg:'No registration fee (per Uni-Comp sheet)'},
+ galgotias:{id:'galgotias',name:'Galgotias University Online',short:'Galgotias Online',city:'Greater Noida, Uttar Pradesh',color:'#4a1d5c',
+   naac:'NAAC A+ (CGPA ~3.46)',ugc:'Est. by UP Act 2011 • UGC-DEB entitled (online)',nirf:'NIRF 2025: Management band 101–125',
+   site:'https://www.galgotiasuniversity.edu.in/',apply:'https://admissions.galgotiasuniversity.edu.in/',lms:'Galgotias LMS • CIA + proctored online exams',
+   usp:'Most affordable in this set — popular for its low-fee online MBA and a full UG→PG ladder (BBA/BCA/M.Com/MA/MBA/MCA). WES-recognised for credential evaluation abroad; growing online alumni base; strong North-India presence.',
+   career:'Placement support, interview prep & resume building',
+   loan:'Propelld / Kuhoo (per sheet)',reg:'₹1,200 one-time registration'},
+ amity:{id:'amity',name:"Amity University Online",short:'Amity Online',city:'Noida, UP (+28 locations, global campuses)',color:'#7a1f2b',
+   naac:'NAAC A+ (parent A++)',ugc:'UGC 2(f) • UGC-DEB entitled (online)',nirf:'Parent: NIRF University ~22, Management ~49 (2025) — verify latest',
+   site:'https://amityonline.com',apply:'https://amityonline.com/',lms:'Amigo LMS • MCQ + case-study assessment • Sat/Sun live classes',
+   usp:"India's No.1 private university brand in this set with global campuses (USA, Dubai, UK), WES-approved for international credit transfer, AI-based personalised mentorship, and industry-integrated tracks with TCS iON, HCLTech, KPMG and Paytm. Widest choice: dual specialisations, ACCA, hospital/healthcare MBA and campus immersion.",
+   career:'Mock interviews, resume building, placement drives, AI-bot interviews',
+   loan:'Fibe / Avanse',reg:'Rs 1,100 application fee'},
+ lpu:{id:'lpu',name:"Lovely Professional University Online",short:'LPU Online',city:'Phagwara, Punjab',color:'#1a3a5c',
+   naac:'NAAC A++ (CGPA 3.68)',ugc:'UGC & AICTE approved • UGC-DEB entitled (online)',nirf:'NIRF: 27th University / 38th Management (per sheet) — verify latest',
+   site:'https://www.lpu.in/',apply:'https://apply.online.lpu.in/',lms:'LPU e-Connect • weekday + weekend batches, 4 hrs/day',
+   usp:"One of India's largest private universities (students from 50+ countries) with NAAC A++ and a huge specialisation menu — MBA in 12 tracks, MCA in 5 tracks (AI/ML, Data Science, Cybersecurity, Full-Stack, AR/VR), plus diplomas. Strong scholarships: LPUNEST merit, need-based, Jai Jawan 100% for defence families.",
+   career:'Resume workshops, mock interviews, virtual placement drives, PEP sessions, global alumni network',
+   loan:'Avanse / Propelld (no-cost EMI with 20% student grant)',reg:'Rs 1,000 registration (non-refundable); Rs 5,000 initial payment'},
+ muj:{id:'muj',name:"Manipal University Jaipur Online",short:'MUJ Online',city:'Jaipur, Rajasthan',color:'#7a4a12',
+   naac:'NAAC A+',ugc:'UGC-DEB entitled (online)',nirf:'NIRF band ~98 (Overall, per sheet) — verify latest',
+   site:'https://jaipur.manipal.edu/',apply:'https://www.onlinemanipal.com/institution/manipal-university-jaipur',lms:'Manipal Online Learning Platform • assignments + proctored exams',
+   usp:"Part of the prestigious Manipal Education Group (70+ years legacy; Manipal alumni include Satya Nadella, Microsoft CEO). Dual specialisations with Coursera-style industry certifications, strong career mentorship and corporate tie-ups — pick MUJ when the Manipal brand matters most to the student.",
+   career:'Career mentorship, job-portal access, corporate tie-ups',
+   loan:'Propelld / Fibe; EMI options',reg:'Rs 500 application fee'},
+ smu:{id:'smu',name:"Sikkim Manipal University Online",short:'SMU Online',city:'Gangtok, Sikkim (PAN-India online)',color:'#14532d',
+   naac:'NAAC A+',ugc:'UGC-DEB entitled (distance/online)',nirf:'NIRF band 151–200 (per sheet) — verify latest',
+   site:'https://smu.edu.in/',apply:'https://smude.edu.in/',lms:'EduNxt LMS • limited live lectures + recordings',
+   usp:"One of India's most trusted names in distance/online education since the early 2000s — large alumni base in IT/BFSI, dual MBA specialisations, and honest affordable pricing (Rs 80,000–1.2 lakh range per sheet). Seven-Sister scholarship for North-East students. A safe, proven choice for working professionals.",
+   career:'Career guidance + alumni jobs portal',
+   loan:'Propelld / LiquiLoans; installments',reg:'Rs 1,000 initial registration'},
+ gla:{id:'gla',name:"GLA University Online",short:'GLA Online',city:'Mathura, Uttar Pradesh',color:'#3b2f63',
+   naac:'NAAC A+',ugc:'UGC Recognised; AICTE Approved; UGC-DEB entitled — verify current list',nirf:'NIRF-listed — verify latest band',
+   site:'https://www.gla.ac.in/',apply:'https://glaonline.com/',lms:'GLA LMS • 30% internal + 70% external proctored exams',
+   usp:"NAAC A+ university from Mathura with very accessible eligibility (masters from ~30%, bachelors on 10+2 pass per sheet) and clear No-Cost EMI. MBA Rs 1,05,000 / MCA Rs 92,000 / BBA-BCA Rs 97,500 (per sheet). Good fit for students who need a low-barrier, budget-friendly degree.",
+   career:'Placement support, interview prep & resume building',
+   loan:'Propelld; No-Cost EMI',reg:'Rs 2,000 application fee (per sheet)'},
+ upes:{id:'upes',name:"UPES Online (Dehradun)",short:'UPES Online',city:'Dehradun, Uttarakhand',color:'#0f4c5c',
+   naac:'NAAC A (verify current cycle)',ugc:'UGC-DEB entitled (online) — verify current list',nirf:'NIRF-ranked university (Engineering/Management bands) — verify latest',
+   site:'https://www.upes.ac.in/',apply:'https://www.upes.ac.in/',lms:'UPES online learning platform • weekend live sessions',
+   usp:"Industry-sector specialist: unique MBA tracks you will not find elsewhere — Power Management, Oil & Gas, Infrastructure, Logistics & Supply Chain, Business Analytics — plus MCA in AI/ML, Data Science and Cybersecurity & Forensics. Choose UPES if the student targets energy, infra or logistics careers.",
+   career:'Sector-focused placement support & industry immersion (verify per programme)',
+   loan:'Education-loan assistance — verify current partners',reg:'Application fee as per official portal'},
+ nmims:{id:'nmims',name:"NMIMS Online (SVKM's NMIMS)",short:'NMIMS Online',city:'Mumbai, Maharashtra',color:'#6d28d9',
+   naac:'NAAC A++ (parent)',ugc:'UGC-DEB entitled — VERIFY current entitlement before quoting (2023 debarring history, later resolved per sources)',nirf:'Parent SVKM NMIMS: NIRF 2025 Management ~24 / University ~52 — verify latest',
+   site:'https://nmims.edu/',apply:'https://nmims.edu/',lms:'NMIMS digital learning platform • proctored assessment',
+   usp:"Premium Mumbai brand with a strong management-school reputation and AACSB-accredited parent institution; WES-recognised. Fees are premium (Rs 2.0–2.2 lakh range per sources). IMPORTANT counsellor note: UGC debarred NMIMS online admissions for three sessions in 2023 — always confirm the current UGC-DEB entitlement on deb.ugc.ac.in before pitching this university.",
+   career:'NMIMS corporate network & placement assistance (verify for online track)',
+   loan:'Loan assistance — verify current partners',reg:'Application fee as per official portal'},
+ vgu:{id:'vgu',name:"Vivekananda Global University Online",short:'VGU Online',city:'Jaipur, Rajasthan',color:'#9a3412',
+   naac:'NAAC A+ (3.29/4)',ugc:'UGC-DEB entitled (online) • AICTE approved MBA/MCA • WES recognised',nirf:'NIRF-listed — verify latest band',
+   site:'https://onlinevgu.com',apply:'https://forms.onlinevgu.com',lms:'VGU online platform • AI interview practice, Coursera premium access',
+   usp:"Rajasthan's 'first Agentic AI university' pitch: NAAC A+, 4 free certifications (ICA, Zoho Books, Cambridge English + more), 6 months Coursera premium, paid internships and AI-powered interview practice. Fees Rs 61,200–1,27,500 range per sources; EMI from ~Rs 2,900/month. Jan-2027 admissions open, no entrance exam.",
+   career:'Paid internships, placement support, AI interview practice',
+   loan:'EMI from ~Rs 2,900/month (verify current plans)',reg:'Application fee as per official portal'},
+ dsu:{id:'dsu',name:"Dayananda Sagar University Online",short:'DSU Online',city:'Bengaluru, Karnataka',color:'#134e4a',
+   naac:'NAAC A+ (3.31, valid to 2029)',ugc:'UGC 2(f) • UGC-DEB entitled (online)',nirf:'NIRF-listed (no numeric rank in recent years) — verify latest',
+   site:'https://www.dsu.edu.in/',apply:'https://admissions.dsuonline.com',lms:'DSU Online LMS • CDOE live + recorded sessions',
+   usp:"Bengaluru tech-city university with UGC-entitled degrees valid for jobs, government exams and higher studies. Clean UG→PG ladder (BBA/BCA/B.Com → MBA/MCA) in your brochure set. Fully digital, paperless admissions via admissions.dsuonline.com.",
+   career:'Placement assistance via DSU ecosystem (verify per programme)',
+   loan:'Education-loan assistance — verify current partners',reg:'Application fee as per official portal'},
+ arka:{id:'arka',name:"Arka Jain University Online",short:'Arka Jain Online',city:'Jamshedpur, Jharkhand',color:'#7c3aed',
+   naac:'NAAC A (verify current cycle)',ugc:'UGC-DEB approved (online programmes)',nirf:'NIRF-recognised — verify latest band',
+   site:'https://www.arkajainuniversity.ac.in/',apply:'https://www.onlineaju.ac.in/',lms:'AJU online learning platform',
+   usp:"First NAAC 'A' state private university in Jharkhand/Bihar/West Bengal region (per sources) with affordable online MBA (~Rs 1,08,500 per sources), dual-specialisation MBA brochure in your set, and flexible learning for working professionals. A budget-friendly eastern-India option.",
+   career:'Placement support (verify per programme)',
+   loan:'EMI options — verify current partners',reg:'Application fee as per official portal'},
+ bvdu:{id:'bvdu',name:"Bharati Vidyapeeth (Deemed) University Online",short:'BVDU Online',city:'Pune, Maharashtra',color:'#831843',
+   naac:'NAAC A++ (4th cycle 2024)',ugc:'UGC Category-I • UGC-DEB entitled (online) • AICTE • WES • AIMA member',nirf:'NIRF top-band university — verify latest rank',
+   site:'https://www.bvuniversity.edu.in/',apply:'https://www.bvuniversity.edu.in/',lms:'BVDU online platform (DY Patil Learner App in sheet reflects shared delivery — verify) • 30/70 assessment',
+   usp:"38+ years deemed-university legacy (UGC Category-I, NAAC A++) with January-2027 information brochures for BBA/BCA/MBA/MCA already in your zip. MBA Rs 1,89,400 / MCA ~Rs 1,40,000 per sheet; no-cost EMI up to 16 months. Strong pick for healthcare/management aspirants who want a deemed-university tag.",
+   career:'Resume building, interview prep, placement portal, virtual internships (EdTech partners)',
+   loan:'Avanse (no-cost EMI support)',reg:'No registration fee (per sheet)'},
+ dpu:{id:'dpu',name:"Dr. D. Y. Patil University Online",short:'DPU Online',city:'Pune, Maharashtra',color:'#1e3a8a',
+   naac:'NAAC A++ (CGPA ~3.64)',ugc:'Deemed University • UGC-DEB entitled • AICTE • AIU • WES',nirf:'NIRF ~41–44 (per sources) — verify latest',
+   site:'https://www.dpu.edu.in/',apply:'https://www.dypatiluniversityonline.com/',lms:'DY Patil Learner App • Thu–Sat live classes 4–6 PM (attendance not mandatory)',
+   usp:" Founded by Padmashree Dr. D. Y. Patil; deemed university with NAAC A++, UGC-DEB + AICTE + WES. MBA Rs 1,89,400 (10+ specs incl. Healthcare, Event Mgmt) and MCA Rs 1,40,000 (5+ specs) per sheet. Claims 100% placement assistance with avg. Rs 5–20 LPA range (per sheet) — verify current placement report.",
+   career:'100% placement assistance claim; resume upload on placement portal; virtual internships',
+   loan:'Avanse no-cost EMI up to 16 months (beyond: ~3.4% p.a. per sheet)',reg:'No registration fee'}
+};
+/* fee = total payable (₹) per Jan-2027 sheets; sem = per-semester fee */
+var COURSES=[
+ /* CU */
+ {id:'cu-bba',u:'cu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:138749,sem:23125,b:'Online BBA.pdf',el:'10+2 pass',notes:'25% Early-Bird Discount applied (lump-sum). Regular lump-sum ₹1,84,998.'},
+ {id:'cu-bba-ba',u:'cu',n:'BBA in Business Analytics',s:'BBA-BA',lvl:'UG',dur:'3 Years',fee:178500,sem:29750,b:'BBA_BA (1).pdf',el:'10+2 pass',notes:'15% EBD. Regular lump-sum ₹2,10,000.'},
+ {id:'cu-bca',u:'cu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:139500,sem:23250,b:'BCA.pdf',el:'10+2 (Maths preferred)',notes:'25% EBD lump-sum. Regular ₹1,86,000.'},
+ {id:'cu-bajmc',u:'cu',n:'BA Journalism & Mass Communication',s:'BAJMC',lvl:'UG',dur:'3 Years',fee:138002,sem:23000,b:'BA- JMC Brochure.pdf',el:'10+2 pass',notes:'25% EBD lump-sum. Regular ₹1,84,002.'},
+ {id:'cu-mba',u:'cu',n:'MBA',s:'General + specialisations',lvl:'PG',dur:'2 Years',fee:175125,sem:43781,b:'MBA.pdf',el:'Graduation ~50%',notes:'25% EBD lump-sum. Regular ₹2,33,500. Specs: Marketing, HR, Finance, IB, Analytics & more.'},
+ {id:'cu-mba-ba',u:'cu',n:'MBA in Business Analytics (KPMG)',s:'MBA-BA • KPMG',lvl:'PG',dur:'2 Years',fee:185600,sem:46400,b:'MBA BA KPMG (1).pdf',el:'Graduation ~50%',notes:'20% EBD. Regular lump-sum ₹2,32,000. KPMG industry certification.'},
+ {id:'cu-mba-pwc',u:'cu',n:'MBA — Triple Industry Certification (PwC & PMI)',s:'MBA • PwC + PMI',lvl:'PG',dur:'2 Years',fee:190400,sem:47600,b:'MBA-Tripple Industry Certification PWC & PMI.pdf',el:'Graduation ~50%',notes:'20% EBD. Regular lump-sum ₹2,38,000.'},
+ {id:'cu-mca',u:'cu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:131250,sem:32813,b:'MCA.pdf',el:'Graduation (+ Maths at UG level as applicable)',notes:'25% EBD lump-sum. Regular ₹1,75,000.'},
+ {id:'cu-bba-ms',u:'cu',n:'BBA — Microsoft Programme',s:'BBA • Microsoft',lvl:'UG',dur:'3 Years',fee:157500,sem:26250,b:'Onine CU - BBA (Gen AI).pdf',el:'10+2 pass',notes:'25% EBD lump-sum. Regular ₹2,10,000 — confirm Gen-AI vs Microsoft brochure at counselling.'},
+ {id:'cu-bca-ms',u:'cu',n:'BCA — Microsoft Programme',s:'BCA • Microsoft',lvl:'UG',dur:'3 Years',fee:149999,sem:25000,b:'BCA GEN AI.pdf',el:'10+2 (Maths preferred)',notes:'25% EBD lump-sum. Regular ₹1,99,998.'},
+ {id:'cu-mca-ms',u:'cu',n:'MCA — Microsoft Programme',s:'MCA • Microsoft',lvl:'PG',dur:'2 Years',fee:157500,sem:39375,b:'MCA_Microsoft.pdf',el:'Graduation (+ Maths as applicable)',notes:'10% EBD. Regular lump-sum ₹1,75,000.'},
+ {id:'cu-majmc',u:'cu',n:'MA Journalism & Mass Communication',s:'MAJMC',lvl:'PG',dur:'2 Years',fee:114750,sem:28688,b:'MA JMC .pdf',el:'Graduation',notes:'25% EBD lump-sum. Regular ₹1,53,000.'},
+ {id:'cu-mscds',u:'cu',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:127500,sem:31875,b:'MSC - Data Science.pdf',el:'Graduation with Maths/quant background',notes:'25% EBD lump-sum. Regular ₹1,70,000.'},
+ {id:'cu-maeng',u:'cu',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:78750,sem:19688,b:'MA English.pdf',el:'Graduation',notes:'25% EBD lump-sum. Regular ₹1,05,000.'},
+ {id:'cu-maeco',u:'cu',n:'MA Economics',s:'Economics',lvl:'PG',dur:'2 Years',fee:78750,sem:19688,b:'Onine CU - MA Economics Brochure.pdf',el:'Graduation',notes:'25% EBD lump-sum. Regular ₹1,05,000.'},
+ {id:'cu-mscm',u:'cu',n:'MSc Mathematics',s:'Mathematics',lvl:'PG',dur:'2 Years',fee:79500,sem:19875,b:'Onine CU - Msc Maths Brochure.pdf',el:'Graduation with Maths',notes:'25% EBD lump-sum. Regular ₹1,06,000.'},
+ /* Shoolini */
+ {id:'su-mba',u:'shoolini',n:'MBA (incl. Pay-After-Placement option)',s:'Marketing, HR, Finance, Digital Mktg, Retail, BFSI, Ops & SCM…',lvl:'PG',dur:'2 Years',fee:130000,sem:32500,b:'MBA Brochure 1 (1).pdf',el:'Graduation 50%',notes:'Opt-out total ₹1,30,000. Pay-After-Placement loanable ₹1,34,300 (₹33,575/sem + placement-linked fee) — explain both. Regular ₹2,00,000, application ₹500.'},
+ {id:'su-mca',u:'shoolini',n:'MCA (incl. Pay-After-Placement option)',s:'General / computing specialisations',lvl:'PG',dur:'2 Years',fee:125000,sem:31250,b:'MCA Brochure .pdf',el:'Graduation (+ Maths as applicable)',notes:'Opt-out ₹1,25,000; PAP loanable ₹1,27,500 (₹31,875/sem). Regular ₹2,00,000.'},
+ {id:'su-bba',u:'shoolini',n:'BBA (incl. Pay-After-Placement option)',s:'General',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BBA Brochure  1.pdf',el:'10+2 pass',notes:'Opt-out ₹96,000; PAP loanable ₹97,750 (₹16,292/sem). Regular ₹1,20,000.'},
+ {id:'su-bca',u:'shoolini',n:'BCA (incl. Pay-After-Placement option)',s:'General',lvl:'UG',dur:'3 Years',fee:96000,sem:16000,b:'BCA Brochure 1.pdf',el:'10+2 (Maths preferred)',notes:'Opt-out ₹96,000; PAP loanable ₹97,750. Regular ₹1,20,000.'},
+ {id:'su-bcom',u:'shoolini',n:'B.Com (Hons.)',s:'Hons.',lvl:'UG',dur:'3 Years',fee:90000,sem:15000,b:'BCOM (Hons.) Brochure  .pdf',el:'10+2 pass',notes:'Regular ₹1,00,000; early-bird total ₹90,000. Application ₹500.'},
+ {id:'su-mbap',u:'shoolini',n:'MBA Premium',s:'Premium track',lvl:'PG',dur:'2 Years',fee:180000,sem:45000,b:'MBA Brochure 1 (1).pdf',el:'Graduation 50%',notes:'Regular ₹2,00,000; total shown ₹1,80,000 (10% early-bird). Ask university to confirm Premium inclusions.'},
+ {id:'su-mscds',u:'shoolini',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:120000,sem:30000,b:'MSc Data Science Brochure .pdf',el:'Graduation with Maths/quant',notes:'Regular ₹1,60,000; early-bird total ₹1,20,000.'},
+ {id:'su-majmc',u:'shoolini',n:'MA Journalism & Mass Communication',s:'MAJMC',lvl:'PG',dur:'2 Years',fee:80000,sem:20000,b:'MAJMC Brochure  .pdf',el:'Graduation',notes:'Regular ₹1,33,333; early-bird total ₹80,000.'},
+ {id:'su-maeng',u:'shoolini',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:60000,sem:15000,b:'',el:'Graduation',notes:'Regular ₹84,000; early-bird total ₹60,000. Brochure not in Jan-27 zip for this course — request from university.'},
+ /* Uttaranchal */
+ {id:'uu-ba',u:'uu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:67500,sem:11250,b:'brochure-ba.pdf',el:'10+2 pass',notes:'Final fee after 15% discount per sheet (orig. ₹72,000). Sheet yearly figure differs — reconfirm at admission.'},
+ {id:'uu-bba',u:'uu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bba.pdf',el:'10+2 pass',notes:'15% discount (orig. ₹1,20,000). No-Cost EMI: Fibe / Propelld.'},
+ {id:'uu-bca',u:'uu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:108000,sem:18000,b:'brochure-bca.pdf',el:'10+2 (Maths preferred)',notes:'15% discount (orig. ₹1,20,000).'},
+ {id:'uu-mba',u:'uu',n:'MBA',s:'Marketing, HR, Digital Mktg, BA, Finance, IB, IT, Logistics…',lvl:'PG',dur:'2 Years',fee:103600,sem:25900,b:'brochure-mba.pdf',el:'Graduation',notes:'30% discount (orig. ₹1,40,000).'},
+ {id:'uu-mca',u:'uu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:102000,sem:25500,b:'brochure-mca.pdf',el:'Graduation (+ Maths as applicable)',notes:'20% discount (orig. ₹1,20,000).'},
+ /* Galgotias */
+ {id:'gu-mba',u:'galgotias',n:'MBA',s:'HR, Marketing, Finance, Operations, IB, Business Analytics…',lvl:'PG',dur:'2 Years',fee:80200,sem:17500,b:'MBA Brochure 2026.pdf',el:'Graduation',notes:'Total incl. ₹1,200 reg. + ₹8,000 exam + ₹1,000 alumni; tuition ₹35,000/yr. Most affordable MBA in this set.'},
+ {id:'gu-mca',u:'galgotias',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:84200,sem:18500,b:'MCA Brochure 2026.pdf',el:'Graduation (+ Maths as applicable)',notes:'Tuition ₹37,000/yr; total incl. reg/exam/alumni ₹84,200.'},
+ {id:'gu-mcom',u:'galgotias',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:50200,sem:10000,b:'M.COM Brochure 2026.pdf',el:'B.Com / relevant graduation',notes:'Tuition ₹20,000/yr.'},
+ {id:'gu-maeng',u:'galgotias',n:'MA English',s:'English',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA English 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr — lowest PG fee in this set.'},
+ {id:'gu-maeco',u:'galgotias',n:'MA Economics',s:'Economics',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA Eco Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
+ {id:'gu-mapol',u:'galgotias',n:'MA Political Science',s:'Political Science',lvl:'PG',dur:'2 Years',fee:40200,sem:7500,b:'MA(Political Science) Brochure 2026.pdf',el:'Graduation',notes:'Tuition ₹15,000/yr.'},
+ {id:'gu-bba',u:'galgotias',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:77200,sem:10500,b:'BBA Brochure 2026.pdf',el:'10+2 pass',notes:'Tuition ₹21,000/yr; exam ₹12,000 total.'},
+ {id:'gu-bca',u:'galgotias',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:83200,sem:11500,b:'BCA Brochure 2026.pdf',el:'10+2 (Maths preferred)',notes:'Tuition ₹23,000/yr.'},
+/* Amity */
+ {id:'am-mba',u:'amity',n:'MBA',s:'Dual / General + 12+ specs (Finance, HR, Marketing, Digital Mktg, BA, DS, ACCA...)',lvl:'PG',dur:'2 Years',fee:200000,sem:25000,b:'Amity Brochure/Amity MBA Brochure.pdf',el:'Graduation >40% (per sheet)',notes:'Fee range PG Rs 1.7-2 lakh per sheet - confirm exact spec fee. Industry tracks: TCS iON, HCLTech, KPMG, Paytm; ACCA and dual-spec options.'},
+ {id:'am-mca',u:'amity',n:'MCA',s:'General, ML-AI (TCS iON), Cybersecurity (HCL), Blockchain, AR/VR, Software Engg',lvl:'PG',dur:'2 Years',fee:192500,sem:24063,b:'Amity Brochure/MCA Brochure.pdf',el:'Graduation >40%',notes:'Select exact track fee on official portal (PG range Rs 1.7-2 lakh).'},
+ {id:'am-bba',u:'amity',n:'BBA',s:'General, BBA+MBA integrated, KPMG BA track',lvl:'UG',dur:'3 Years',fee:160000,sem:13333,b:'Amity Brochure/BBA Brochure.pdf',el:'10+2 >40%',notes:'UG range Rs 99K-1.6L per sheet - confirm track. BBA + MBA brochure also in Brochures tab.'},
+ {id:'am-bca',u:'amity',n:'BCA',s:'General, Data Analytics (TCS iON), Cloud Security, Data Engg (HCL), Software Engg',lvl:'UG',dur:'3 Years',fee:144000,sem:12000,b:'Amity Brochure/BCA Brochure.pdf',el:'10+2 >40%',notes:'UG range Rs 99K-1.6L. BCA+MCA integrated brochure also available.'},
+ {id:'am-bcom',u:'amity',n:'B.Com / B.Com (Hons) / ACCA',s:'General, Hons, ACCA',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Amity Brochure/BCOM Brochure.pdf',el:'10+2 >40%',notes:'Confirm exact fee per variant on official portal.'},
+ {id:'am-ba',u:'amity',n:'BA / BAJMC / MA-JMC / MA Psychology',s:'BA, Journalism and Mass Comm, Psychology, Malayalam',lvl:'UG',dur:'3 Years',fee:99000,sem:8250,b:'Amity Brochure/BA Brochure.pdf',el:'10+2 >40% (UG); Graduation (PG)',notes:'BA/BAJMC brochures + MA Psychology, MA-JMC, MA PPG brochures in Brochures tab.'},
+ {id:'am-mscds',u:'amity',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:184000,sem:23000,b:'Amity Brochure/MSC Data Science Brochure.pdf',el:'Graduation with quant background',notes:'PG range Rs 1.7-2 lakh - confirm exact fee.'},
+ {id:'am-mcom',u:'amity',n:'M.Com / M.Com FinTech',s:'General, FinTech',lvl:'PG',dur:'2 Years',fee:170000,sem:21250,b:'Amity Brochure/MCOM Brochure.pdf',el:'B.Com / relevant graduation',notes:'MCOM Fintech brochure also in Brochures tab.'},
+ /* LPU - grant lumpsum shown, actual fee in notes */
+ {id:'lpu-mba',u:'lpu',n:'MBA',s:'12 specs: Finance, HR, Marketing, Analytics, Digital Mktg, IB, Ops, BFSI, BA, Healthcare, IT, Logistics + Dual',lvl:'PG',dur:'2 Years',fee:146240,sem:40400,b:'LPU Online Programs Brochures Jan_27/MBA.pdf',el:'Bachelor 40-50% (final-year provisional)',notes:'With 20% Student Grant: lumpsum Rs 1,46,240 / Rs 40,400 per sem (actual Rs 2,00,000; No-Cost-EMI fee Rs 1,61,600). Reg Rs 1,000; exam Rs 2,000/sem included.'},
+ {id:'lpu-mca',u:'lpu',n:'MCA',s:'AI/ML, Data Science, Cybersecurity, Full-Stack, AR/VR (Game Dev)',lvl:'PG',dur:'2 Years',fee:117440,sem:32400,b:'LPU Online Programs Brochures Jan_27/MCA.pdf',el:'Bachelor 40-50% (+ Maths as applicable)',notes:'Grant lumpsum Rs 1,17,440 / Rs 32,400 per sem (actual Rs 1,60,000; EMI fee Rs 1,29,600).'},
+ {id:'lpu-bba',u:'lpu',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,sem:20400,b:'LPU Online Programs Brochures Jan_27/BBA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000; EMI Rs 1,22,400).'},
+ {id:'lpu-bca',u:'lpu',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:111360,sem:20400,b:'LPU Online Programs Brochures Jan_27/BCA.pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 1,11,360 / Rs 20,400 per sem (actual Rs 1,50,000).'},
+ {id:'lpu-ba',u:'lpu',n:'BA',s:'General',lvl:'UG',dur:'3 Years',fee:89760,sem:16400,b:'LPU Online Programs Brochures Jan_27/B.A..pdf',el:'10+2 recognised board',notes:'Grant lumpsum Rs 89,760 / Rs 16,400 per sem (actual Rs 1,20,000; EMI Rs 98,400).'},
+ {id:'lpu-mscds',u:'lpu',n:'MSc Data Science',s:'Data Science',lvl:'PG',dur:'2 Years',fee:117440,sem:32400,b:'LPU Online Programs Brochures Jan_27/M.Sc Data Science.pdf',el:'Graduation with Maths/quant',notes:'Grant lumpsum Rs 1,17,440 (actual Rs 1,60,000). New programme Aug-2026 per sheet.'},
+ {id:'lpu-ma',u:'lpu',n:'MA (English / History / Pol. Science / Sociology)',s:'English, History, Political Science, Sociology',lvl:'PG',dur:'2 Years',fee:59840,sem:16400,b:'LPU Online Programs Brochures Jan_27/MA Specializations/M.A (English).pdf',el:'Graduation',notes:'Grant lumpsum Rs 59,840 / Rs 16,400 per sem (actual Rs 80,000; EMI Rs 65,600) for each MA subject.'},
+ {id:'lpu-mcom',u:'lpu',n:'M.Com',s:'Commerce',lvl:'PG',dur:'2 Years',fee:74240,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Com.pdf',el:'B.Com / relevant graduation',notes:'Grant lumpsum Rs 74,240 (actual Rs 1,00,000).'},
+ {id:'lpu-msc',u:'lpu',n:'MSc Mathematics / MSc Economics',s:'Mathematics, Economics',lvl:'PG',dur:'2 Years',fee:74240,sem:20400,b:'LPU Online Programs Brochures Jan_27/M.Sc Mathematics.pdf',el:'Graduation with Maths/Eco',notes:'Grant lumpsum Rs 74,240 each (actual Rs 1,00,000).'},
+ {id:'lpu-dip',u:'lpu',n:'Diploma - Business Admin (DBA) / Computer Applications (DCA)',s:'DBA, DCA (1-year)',lvl:'UG',dur:'1 Year',fee:37120,sem:20400,b:'LPU Online Programs Brochures Jan_27/DBA.pdf',el:'10+2 pass',notes:'Grant lumpsum Rs 37,120 (actual Rs 50,000). Good taster/short credential.'},
+ /* MUJ */
+ {id:'muj-mba',u:'muj',n:'MBA',s:'Finance, Marketing, HR, Analytics and DS, IT and FinTech, Ops, IB + Dual',lvl:'PG',dur:'2 Years',fee:170000,sem:21250,b:'Manipal University Jaipur/MUJ-MBA.pdf',el:'Graduation 50% (UG 40% in 12th)',notes:'Fee range Rs 1.2-1.7 lakh per sheet - confirm exact spec + dual fee. Reg Rs 500.'},
+ {id:'muj-mca',u:'muj',n:'MCA',s:'General / computing',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'Manipal University Jaipur/MUJ-MCA.pdf',el:'Graduation 50% (+ Maths as applicable)',notes:'Confirm exact fee on official portal.'},
+ {id:'muj-bba',u:'muj',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-BBA.pdf',el:'10+2 40%',notes:'Confirm exact fee; combined brochure also available.'},
+ {id:'muj-bca',u:'muj',n:'BCA',s:'General',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-BCA.pdf',el:'10+2 40%',notes:'Confirm exact fee on official portal.'},
+ {id:'muj-bcom',u:'muj',n:'B.Com / M.Com / MSc Mathematics / MA-JMC',s:'Commerce, Maths, Journalism (select via combined brochure)',lvl:'UG',dur:'3 Years',fee:120000,sem:10000,b:'Manipal University Jaipur/MUJ-Combined-Brochure.pdf',el:'As per programme',notes:'See Combined Brochure + MUJ-MSC-Mathematics.pdf in Brochures tab for exact fees.'},
+ /* SMU */
+ {id:'smu-mba',u:'smu',n:'MBA',s:'Marketing, Finance, HR, Systems, Ops and SCM, Healthcare (dual options)',lvl:'PG',dur:'2 Years',fee:120000,sem:15000,b:'Sikkim Manipal University/SMU-MBA.pdf',el:'Graduation 50%',notes:'Range Rs 80,000-1.2 lakh per sheet - confirm exact fee. Reg Rs 1,000.'},
+ {id:'smu-mca',u:'smu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:110000,sem:13750,b:'Sikkim Manipal University/SMU-MCA.pdf',el:'Graduation 50% (+ Maths)',notes:'Confirm exact fee on official portal.'},
+ {id:'smu-bcom',u:'smu',n:'B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:80000,sem:6667,b:'Sikkim Manipal University/SMU-BCOM.pdf',el:'10+2 40%',notes:'Confirm exact fee; BA brochure also available.'},
+ {id:'smu-ma',u:'smu',n:'MA (English / Pol. Science / Sociology) / M.Com',s:'English, Political Science, Sociology, Commerce',lvl:'PG',dur:'2 Years',fee:80000,sem:10000,b:'Sikkim Manipal University/SMU-MA-English.pdf',el:'Graduation 50%',notes:'Separate brochures per subject in Brochures tab.'},
+ /* GLA */
+ {id:'gla-mba',u:'gla',n:'MBA',s:'Business Analytics, Finance, Banking, Logistics and SCM',lvl:'PG',dur:'2 Years',fee:105000,sem:13125,b:'GLA/BROCHURE GLA ONLINE MBA.pdf',el:'Accessible: ~30% in graduation (per sheet) - confirm',notes:'Rs 1,05,000 per sheet. App fee Rs 2,000.'},
+ {id:'gla-mca',u:'gla',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:92000,sem:11500,b:'GLA/BROCHURE GLA ONLINE MCA.pdf',el:'Graduation (~30% per sheet) - confirm Maths rule',notes:'Rs 92,000 per sheet; No-Cost EMI.'},
+ {id:'gla-bba',u:'gla',n:'BBA / BCA / B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:97500,sem:8125,b:'GLA/BROCHURE GLA ONLINE BBA.pdf',el:'10+2 pass (per sheet)',notes:'Rs 97,500 per sheet. BCA + B.Com brochures in Brochures tab. Degree/marksheet samples also in folder.'},
+ /* UPES */
+ {id:'up-mba',u:'upes',n:'MBA',s:'General specs + sector tracks: Power, Oil and Gas, Infrastructure, LSCM, BA, Ops, Digital Business, Finance, HR',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'UPES/MBA-in-Business-Analytics.pdf',el:'Graduation - confirm % on official portal',notes:'Fee not in institute sheets - quote only from official fee page. Each sector brochure in Brochures tab.'},
+ {id:'up-mca',u:'upes',n:'MCA',s:'AI and ML, Data Science, Cybersecurity and Forensics',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'UPES/MCA-Data Science.pdf',el:'Graduation (+ Maths as applicable)',notes:'Fee: verify on official portal before quoting.'},
+ /* NMIMS */
+ {id:'nm-mba',u:'nmims',n:'MBA (Wx)',s:'General MBA + Wx track brochures',lvl:'PG',dur:'2 Years',fee:210000,sem:26250,b:'NMINS/MBA Brochure_Digital_M100126.pdf',el:'Graduation - verify on official portal',notes:'Premium fee Rs 2.0-2.2L range per sources - confirm exact. VERIFY current UGC-DEB entitlement first (2023 history). UG brochure also available.'},
+ /* VGU */
+ {id:'vgu-mba',u:'vgu',n:'MBA / MBA-IF / MBA-DFAA',s:'General, Industry-Focused (IF), DFAA tracks',lvl:'PG',dur:'2 Years',fee:127500,sem:15938,b:'Vivekananda Global University/MBA  Brochure (2).pdf',el:'Graduation - confirm %',notes:'Range Rs 61,200-1,27,500+ per sources; confirm track fee. One-page brochure also available.'},
+ {id:'vgu-mca',u:'vgu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:110000,sem:13750,b:'Vivekananda Global University/MCA  Brochure (1).pdf',el:'Graduation (+ Maths as applicable)',notes:'Confirm exact fee on onlinevgu.com / forms.onlinevgu.com.'},
+ {id:'vgu-ug',u:'vgu',n:'BBA / BCA / BA',s:'BBA (incl. AAFT), BCA, BA',lvl:'UG',dur:'3 Years',fee:61200,sem:5100,b:'Vivekananda Global University/BBA  Brochure (1).pdf',el:'10+2 pass',notes:'From Rs 61,200 range per sources. BBA AAFT brochure separate.'},
+ {id:'vgu-pg',u:'vgu',n:'MA English / MA-JMC / MSc Mathematics',s:'English, Journalism, Mathematics',lvl:'PG',dur:'2 Years',fee:80000,sem:10000,b:'Vivekananda Global University/MA English  Brochure (1).pdf',el:'Graduation',notes:'Confirm exact fees; Learners Guide PDFs in Brochures tab.'},
+ /* DSU */
+ {id:'dsu-mba',u:'dsu',n:'MBA',s:'General',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'DSU/DSU Online MBA Brochure.pdf',el:'Graduation - confirm %',notes:'Fee not in sheets - verify on dsuonline.com before quoting.'},
+ {id:'dsu-mca',u:'dsu',n:'MCA',s:'General',lvl:'PG',dur:'2 Years',fee:0,sem:0,b:'DSU/DSU Online MCA Brochure.pdf',el:'Graduation (+ Maths as applicable)',notes:'Verify fee on official admissions portal.'},
+ {id:'dsu-ug',u:'dsu',n:'BBA / BCA / B.Com',s:'General',lvl:'UG',dur:'3 Years',fee:0,sem:0,b:'DSU/DSU Online BBA Brochure.pdf',el:'10+2 pass',notes:'BCA + B.Com brochures in Brochures tab; verify fees officially.'},
+ /* Arka Jain */
+ {id:'arka-mba',u:'arka',n:'MBA / MBA Dual',s:'General, Dual specialisation',lvl:'PG',dur:'2 Years',fee:108500,sem:13563,b:'Arka Jain/Online MBA Brochure (1).pdf',el:'Graduation - confirm %',notes:'~Rs 1,08,500 per sources - confirm exact + dual fee.'},
+ {id:'arka-ug',u:'arka',n:'BBA',s:'General',lvl:'UG',dur:'3 Years',fee:0,sem:0,b:'Arka Jain/Online BBA Brochure (1).pdf',el:'10+2 pass',notes:'MCA brochure also in set; verify fees on official portal.'},
+ /* BVDU */
+ {id:'bv-mba',u:'bvdu',n:'MBA',s:'Marketing, HR, Healthcare Mgmt, Finance, Retail, LSCM, IB, Entrepreneurship, Event, Digital Mktg, Analytics',lvl:'PG',dur:'2 Years',fee:189400,sem:23675,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MBA (for Web).pdf',el:'Min. 40% in Bachelor any stream (per sheet)',notes:'Rs 1,89,400 per sheet; no-cost EMI to 16 months. Thu-Sat live classes.'},
+ {id:'bv-mca',u:'bvdu',n:'MCA',s:'General, Cloud, Full Stack, Data Analytics, AI/ML, Cybersecurity',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MCA (for Web).pdf',el:'BCA/CS/IT/Engg/Science min 40% (per sheet)',notes:'~Rs 1,40,000 per sheet. BBA/BCA Jan-27 brochures also available.'},
+ /* DPU */
+ {id:'dpu-mba',u:'dpu',n:'MBA',s:'Marketing, HR, Healthcare, Finance, Retail, LSCM, IB, Entrepreneurship, Event, Digital Mktg, Analytics (HAHM track)',lvl:'PG',dur:'2 Years',fee:189400,sem:11838,b:'DPU/MBA PPR NEW STRUCTURE.pdf',el:'Min. 40% in Bachelor any stream (per sheet)',notes:'Rs 1,89,400 per sheet (semester split in fee PDF). Prospectus + fee structure in Brochures tab.'},
+ {id:'dpu-mca',u:'dpu',n:'MCA',s:'General, Cloud, Full Stack, Data Analytics, AI/ML, Cybersecurity',lvl:'PG',dur:'2 Years',fee:140000,sem:17500,b:'DPU/DPU COL Prospectus July 2026 Batch.pdf',el:'BCA/CS/IT/Engg/Science 40%+ (per sheet)',notes:'Rs 1,40,000 (40k+40k+30k+30k per sheet). Verify MCA fee split in prospectus.'}
+];
+/* ============ SPECIALIZATION DATA (all 16 universities, from official sources) ============
+   Each entry: name, whyChoose, eligibility, career (job paths), fee (total ₹; 0 = verify on official portal), duration.
+   Source file: specializations.js — keep in sync if fees/eligibility change. */
+var SPECIALIZATIONS = {
+  cu: {
+    university: 'Chandigarh University Online',
+    short: 'CU Online',
+    specs: [
+      {name: 'Marketing', whyChoose: 'CU offers industry-integrated curriculum with live projects from FMCG partners. PwC-certified modules on brand analytics.', eligibility: 'Graduation 50% (any stream)', career: ['Brand Manager', 'Marketing Manager', 'Growth Marketer', 'Digital Marketing Lead'], fee: 175125, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'KPMG-certified HR analytics modules. Strong focus on HR tech and people analytics.', eligibility: 'Graduation 50%', career: ['HR Business Partner', 'Talent Acquisition Lead', 'HR Analytics Manager', 'L&D Head'], fee: 175125, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'PwC-certified finance modules covering IFRS, valuation, fintech. Live trading simulations.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Investment Banking Associate', 'Corporate Finance Manager', 'Risk Manager'], fee: 175125, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Global immersion modules, cross-border trade simulations, WES-aligned curriculum for international careers.', eligibility: 'Graduation 50%', career: ['International Business Manager', 'Export-Import Manager', 'Global Trade Analyst', 'Cross-border M&A Analyst'], fee: 175125, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'KPMG-certified analytics track. Python, R, Tableau, Power BI with real FMCG datasets. Industry capstone.', eligibility: 'Graduation 50% (quant background preferred)', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'BI Manager'], fee: 185600, duration: '2 Years' },
+      {name: 'Information Technology', whyChoose: 'Microsoft-aligned curriculum. Cloud (Azure), DevOps, full-stack with industry certifications.', eligibility: 'Graduation 50% + tech background', career: ['IT Project Manager', 'Tech Consultant', 'CTO-track', 'Digital Transformation Lead'], fee: 175125, duration: '2 Years' },
+      {name: 'Banking & Insurance', whyChoose: 'BFSI-focused with live NSE simulations, IRDA compliance modules, fintech integration.', eligibility: 'Graduation 50%', career: ['Relationship Manager', 'Credit Analyst', 'Insurance Product Manager', 'Branch Head'], fee: 175125, duration: '2 Years' },
+      {name: 'Logistics & Supply Chain', whyChoose: 'Industry partnerships with Delhivery, Blue Dart. SAP MM/WM modules, last-mile analytics.', eligibility: 'Graduation 50%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Manager', 'Operations Director'], fee: 175125, duration: '2 Years' },
+      {name: 'Hospital Management', whyChoose: 'Tie-ups with Apollo, Fortis, Max. Hospital admin simulations, NABH/JCI accreditation modules.', eligibility: 'Graduation 50% (healthcare background preferred)', career: ['Hospital Administrator', 'Healthcare Operations Manager', 'Medical Tourism Director', 'Quality Head'], fee: 175125, duration: '2 Years' },
+      {name: 'Event Management', whyChoose: 'Live event execution with Wizcraft/Percept partners. Sponsorship, production, safety certifications.', eligibility: 'Graduation 50%', career: ['Event Director', 'Conference Producer', 'Exhibition Manager', 'Wedding Planner'], fee: 175125, duration: '2 Years' },
+      {name: 'Travel & Tourism', whyChoose: 'IATA-certified modules. MakeMyTrip/Thomas Cook partnerships. Destination marketing, GDS training.', eligibility: 'Graduation 50%', career: ['Tourism Director', 'Destination Marketing Manager', 'Travel Operations Head', 'Airline Revenue Manager'], fee: 175125, duration: '2 Years' },
+      {name: 'Airlines & Airport Management', whyChoose: 'DGCA-aligned curriculum. GMR/Adani airport partnerships. ATC simulation, airport economics.', eligibility: 'Graduation 50%', career: ['Airport Operations Manager', 'Airline Revenue Manager', 'Ground Handling Head', 'Aviation Safety Manager'], fee: 175125, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean Six Sigma Green Belt embedded. Tata Motors/Maruti live projects. TOC, JIT, Kaizen.', eligibility: 'Graduation 50%', career: ['Operations Manager', 'Plant Head', 'Process Excellence Lead', 'COO-track'], fee: 175125, duration: '2 Years' },
+      {name: 'Digital Marketing', whyChoose: 'Meta/Google certified. Live ad budgets (₹50K+). Schbang/GroupM mentors. Martech stack.', eligibility: 'Graduation 50%', career: ['Digital Marketing Head', 'Performance Marketing Lead', 'SEO Director', 'Growth Hacker'], fee: 175125, duration: '2 Years' },
+      {name: 'Retail Management', whyChoose: 'Reliance Retail/D-Mart partnerships. Merchandising, category management, omnichannel.', eligibility: 'Graduation 50%', career: ['Retail Head', 'Category Manager', 'Store Operations Director', 'E-commerce GM'], fee: 175125, duration: '2 Years' },
+      {name: 'Disaster Management', whyChoose: 'NDMA-certified. Climate resilience, humanitarian logistics, business continuity planning.', eligibility: 'Graduation 50%', career: ['Disaster Management Officer', 'Resilience Consultant', 'BCP Manager', 'Climate Adaptation Lead'], fee: 175125, duration: '2 Years' },
+      {name: 'Entertainment & Media', whyChoose: 'Netflix/Prime/JioStar case studies. Content acquisition, rights management, OTT economics.', eligibility: 'Graduation 50%', career: ['Content Acquisition Head', 'Media Strategy Director', 'Production Head', 'OTT Product Manager'], fee: 175125, duration: '2 Years' },
+      {name: 'FinTech', whyChoose: 'Razorpay/Pine Labs/CRED partnerships. UPI, lending, wealthtech, regtech modules. Sandbox access.', eligibility: 'Graduation 50% (tech/finance)', career: ['FinTech Product Manager', 'Payments Head', 'Digital Lending Lead', 'RegTech Manager'], fee: 175125, duration: '2 Years' },
+      {name: 'Data Science & AI', whyChoose: 'Microsoft AI-certified. GenAI, LLMs, MLOps, computer vision. Microsoft/KPMG capstone.', eligibility: 'Graduation 50% + quant/tech', career: ['Data Scientist', 'ML Engineer', 'AI Product Manager', 'Chief Data Officer'], fee: 175125, duration: '2 Years' },
+      {name: 'Entrepreneurship', whyChoose: 'Incubation center access. VC pitch days. Family business succession module. Startup law.', eligibility: 'Graduation 50%', career: ['Founder', 'Venture Analyst', 'Startup CXO', 'Innovation Head'], fee: 175125, duration: '2 Years' },
+      {name: 'International Relations', whyChoose: 'Diplomacy, trade policy, geopolitics. UN/embassy simulations. Think-tank partnerships.', eligibility: 'Graduation 50%', career: ['Policy Analyst', 'Diplomatic Service', 'Think-tank Researcher', 'International Org Officer'], fee: 175125, duration: '2 Years' },
+      {name: 'Brand Management', whyChoose: 'Interbrand/Landor methodology. Brand valuation, architecture, sonic branding. HUL/ITC live briefs.', eligibility: 'Graduation 50%', career: ['Brand Manager', 'Brand Strategy Director', 'Creative Strategy Lead', 'CMO-track'], fee: 175125, duration: '2 Years' },
+      {name: 'General Management', whyChoose: 'Rotational leadership program. Cross-functional exposure. CEO shadowing. Board readiness.', eligibility: 'Graduation 50% + 2yr exp', career: ['General Manager', 'Business Unit Head', 'Chief of Staff', 'COO'], fee: 175125, duration: '2 Years' },
+      {name: 'MBA-BA (KPMG Certified)', whyChoose: 'Exclusive KPMG co-designed curriculum. 4 KPMG certifications. Live audit/analytics engagements.', eligibility: 'Graduation 50%', career: ['Analytics Consultant (KPMG)', 'Business Analyst', 'Data Strategy Lead', 'Analytics Partner'], fee: 185600, duration: '2 Years' },
+      {name: 'MBA-PwC/PMI Certified', whyChoose: 'Triple certification: PwC (finance/analytics), PMI (project mgmt), CU. 3 industry credentials.', eligibility: 'Graduation 50%', career: ['Project Manager (PMI)', 'Finance Transformation Lead', 'PMO Director', 'Consulting Manager'], fee: 190400, duration: '2 Years' }
+    ]
+  },
+  shoolini: {
+    university: 'Shoolini University Online',
+    short: 'Shoolini Online',
+    specs: [
+      {name: 'Marketing', whyChoose: 'Pay-After-Placement option. 400+ patents research environment. Himalayan campus immersion.', eligibility: 'Graduation 50%', career: ['Brand Manager', 'Marketing Manager', 'Growth Lead', 'Product Marketing Manager'], fee: 130000, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'NSE-certified modules. Live trading terminal. FinTech integration with Paytm/Razorpay partnerships.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Investment Banker', 'Risk Manager', 'Portfolio Manager'], fee: 130000, duration: '2 Years' },
+      {name: 'Human Resources', whyChoose: 'People analytics with Python/R. SHRM-aligned. Talent acquisition hackathons with 300+ partners.', eligibility: 'Graduation 50%', career: ['HR Business Partner', 'Talent Acquisition Head', 'HR Analytics Lead', 'CHRO-track'], fee: 130000, duration: '2 Years' },
+      {name: 'Digital Marketing', whyChoose: 'Meta/Google certified. Live budgets. Shoolini\'s own digital agency for student projects.', eligibility: 'Graduation 50%', career: ['Digital Marketing Manager', 'Performance Marketer', 'SEO/SEM Lead', 'Social Media Head'], fee: 130000, duration: '2 Years' },
+      {name: 'Retail Management', whyChoose: 'Reliance/Trent partnerships. Category management simulations. Omnichannel retail labs.', eligibility: 'Graduation 50%', career: ['Retail Manager', 'Category Head', 'Store Operations Director', 'E-commerce Manager'], fee: 130000, duration: '2 Years' },
+      {name: 'Supply Chain & Logistics', whyChoose: 'Delhivery/Blue Dart live projects. SAP WM, control tower simulations. Last-mile innovation lab.', eligibility: 'Graduation 50%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Lead', 'Operations Director'], fee: 130000, duration: '2 Years' },
+      {name: 'Data Science & Business Analytics', whyChoose: 'Patent-backed research (400+). Python/R/SQL/Tableau. Fractal/Genpact capstone projects.', eligibility: 'Graduation 50% + quant', career: ['Data Scientist', 'Business Analyst', 'Analytics Consultant', 'ML Engineer'], fee: 130000, duration: '2 Years' },
+      {name: 'Banking & Insurance', whyChoose: 'IRDA/NSE certified. ICICI/HDFC/Axis partnerships. Fintech sandbox. Insurance product design.', eligibility: 'Graduation 50%', career: ['Relationship Manager', 'Credit Analyst', 'Insurance Product Manager', 'Branch Manager'], fee: 130000, duration: '2 Years' },
+      {name: 'Tourism Management', whyChoose: 'Himalayan eco-tourism focus. UNWTO-aligned. MakeMyTrip/Thomas Cook partnerships.', eligibility: 'Graduation 50%', career: ['Tourism Director', 'Destination Manager', 'Eco-tourism Entrepreneur', 'Travel Tech Founder'], fee: 130000, duration: '2 Years' },
+      {name: 'Real Estate Management', whyChoose: 'RERA-compliant curriculum. DLF/Godrej partnerships. PropTech, REITs, facility management.', eligibility: 'Graduation 50%', career: ['Real Estate Asset Manager', 'Property Fund Manager', 'Facilities Director', 'PropTech Founder'], fee: 130000, duration: '2 Years' },
+      {name: 'Agri-Business Management', whyChoose: 'ICAR-aligned. Farm-to-fork, agri-fintech, commodity trading. Himalayan organic farming living lab.', eligibility: 'Graduation 50%', career: ['Agri-Business Manager', 'Commodity Trader', 'Agri-Fintech Founder', 'Food Supply Chain Head'], fee: 130000, duration: '2 Years' },
+      {name: 'Biotechnology Management', whyChoose: '400+ biotech patents. Industry tie-ups with Biocon, Serum. Bio-entrepreneurship incubator.', eligibility: 'Graduation 50% (life sciences preferred)', career: ['Biotech Product Manager', 'Clinical Operations Head', 'Bio-entrepreneur', 'R&D Commercialization Lead'], fee: 130000, duration: '2 Years' },
+      {name: 'Food Technology Management', whyChoose: 'FSSAI/ISO certified. Nestle/ITC/Britannia live projects. Food safety, nutraceuticals, supply chain.', eligibility: 'Graduation 50% (food tech/life sciences)', career: ['Food Safety Manager', 'R&D Head', 'Quality Assurance Director', 'Food Tech Entrepreneur'], fee: 130000, duration: '2 Years' },
+      {name: 'Pharma & Healthcare Management', whyChoose: 'Pharma industry partnerships (Cipla, Sun, Dr. Reddy\'s). Clinical trials, regulatory affairs, market access.', eligibility: 'Graduation 50% (pharma/life sciences preferred)', career: ['Pharma Product Manager', 'Clinical Operations Head', 'Market Access Manager', 'Healthcare Consultant'], fee: 130000, duration: '2 Years' }
+    ]
+  },
+  uu: {
+    university: 'Uttaranchal University Online',
+    short: 'Uttaranchal Online',
+    specs: [
+      {name: 'Human Resource Management', whyChoose: 'Industry-focused with practical assignments. No-cost EMI. Dehradun industry connect.', eligibility: 'Graduation 50%', career: ['HR Manager', 'Talent Acquisition Lead', 'HR Business Partner', 'L&D Head'], fee: 103600, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Case-study driven. NSE-certified modules. Affordable with 30% discount.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Credit Manager', 'Treasury Manager', 'Finance Controller'], fee: 103600, duration: '2 Years' },
+      {name: 'Marketing', whyChoose: 'Digital-first curriculum. Live brand projects. Industry mentor sessions.', eligibility: 'Graduation 50%', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketing Lead', 'Growth Manager'], fee: 103600, duration: '2 Years' },
+      {name: 'Information Technology', whyChoose: 'Tech-management bridge. Cloud, cybersecurity, IT governance. Weekend live classes.', eligibility: 'Graduation 50% + tech background', career: ['IT Manager', 'Tech Consultant', 'Digital Transformation Lead', 'CTO-track'], fee: 103600, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Export-import documentation live. WTO/GATT modules. Cross-border trade simulations.', eligibility: 'Graduation 50%', career: ['International Business Manager', 'Export Manager', 'Global Trade Analyst', 'Cross-border Consultant'], fee: 103600, duration: '2 Years' }
+    ]
+  },
+  galgotias: {
+    university: 'Galgotias University Online',
+    short: 'Galgotias Online',
+    specs: [
+      {name: 'Human Resource Management', whyChoose: 'Most affordable MBA (₹80K). CIA + proctored exams. WES recognised for abroad.', eligibility: 'Graduation', career: ['HR Manager', 'Talent Acquisition', 'HR Operations', 'Payroll Head'], fee: 80200, duration: '2 Years' },
+      {name: 'Marketing', whyChoose: 'Lowest fee with full curriculum. Digital marketing + traditional. Industry case studies.', eligibility: 'Graduation', career: ['Marketing Manager', 'Brand Manager', 'Sales Manager', 'Digital Marketer'], fee: 80200, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Corporate finance + banking. Low cost, high ROI. Exam fee included in total.', eligibility: 'Graduation', career: ['Financial Analyst', 'Credit Analyst', 'Treasury Analyst', 'Finance Manager'], fee: 80200, duration: '2 Years' },
+      {name: 'Operations', whyChoose: 'Lean Six Sigma basics. Supply chain fundamentals. Affordable operations specialization.', eligibility: 'Graduation', career: ['Operations Manager', 'Supply Chain Analyst', 'Process Improvement', 'Plant Manager'], fee: 80200, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Global trade focus. Export-import docs. Affordable international exposure.', eligibility: 'Graduation', career: ['IB Manager', 'Export Executive', 'Global Sourcing', 'Trade Compliance'], fee: 80200, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, R, Tableau basics. Data-driven decision making. Lowest cost analytics MBA.', eligibility: 'Graduation', career: ['Business Analyst', 'Data Analyst', 'BI Developer', 'Analytics Consultant'], fee: 80200, duration: '2 Years' },
+      {name: 'Healthcare Management', whyChoose: 'Hospital admin + health policy. Unique at this price point. Growing sector.', eligibility: 'Graduation', career: ['Hospital Administrator', 'Healthcare Operations', 'Medical Tourism', 'Health Policy Analyst'], fee: 80200, duration: '2 Years' },
+      {name: 'MCA (General)', whyChoose: '₹84K total. Full-stack, cloud, AI/ML electives. WES recognised.', eligibility: 'Graduation + Maths', career: ['Software Developer', 'Full-Stack Engineer', 'Cloud Engineer', 'Tech Lead'], fee: 84200, duration: '2 Years' }
+    ]
+  },
+  amity: {
+    university: 'Amity University Online',
+    short: 'Amity Online',
+    specs: [
+      {name: 'Business Analytics', whyChoose: 'QS-ranked. Python/R/SQL/Tableau/Power BI. TCS iON/HCL/KPMG industry tracks. Dual spec option.', eligibility: 'Graduation >40%', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'BI Manager'], fee: 200000, duration: '2 Years' },
+      {name: 'Data Science', whyChoose: 'GenAI, LLMs, MLOps, computer vision. Microsoft/Google cloud credits. HCL/TCS capstones.', eligibility: 'Graduation >40% + quant', career: ['Data Scientist', 'ML Engineer', 'AI Researcher', 'Data Science Manager'], fee: 200000, duration: '2 Years' },
+      {name: 'Digital Marketing Management', whyChoose: 'Meta/Google certified. ₹50K+ live ad budgets. Schbang/Dentsu mentors. Amigo LMS with AI coach.', eligibility: 'Graduation >40%', career: ['Digital Marketing Manager', 'Performance Marketing Lead', 'Growth Hacker', 'CMO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'Entrepreneurship & Leadership', whyChoose: 'Amity Innovation Incubator access. VC pitch days. Family business module. 5000+ alumni founders.', eligibility: 'Graduation >40%', career: ['Founder', 'Venture Partner', 'Startup CXO', 'Innovation Head'], fee: 200000, duration: '2 Years' },
+      {name: 'Finance & Accounting Management', whyChoose: 'ACCA integrated (9 papers exempt). IFRS, fintech, valuation. Big 4 placement pipeline.', eligibility: 'Graduation >40%', career: ['Financial Analyst', 'Investment Banker', 'ACCA Professional', 'CFO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'SHRM-aligned. People analytics, HR tech, org design. AI-based mentorship.', eligibility: 'Graduation >40%', career: ['HR Business Partner', 'Talent Acquisition Head', 'HR Analytics Lead', 'CHRO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'Information Technology Management', whyChoose: 'Cloud (AWS/Azure), DevOps, cybersecurity. Microsoft/TCS/HCL certifications. GenAI modules.', eligibility: 'Graduation >40% + tech', career: ['IT Manager', 'Tech Consultant', 'Digital Transformation Lead', 'CTO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'International Business Management', whyChoose: 'WES-approved credits. Global campuses (US/UK/Dubai). Cross-border immersion. Dual degree option.', eligibility: 'Graduation >40%', career: ['International Business Manager', 'Global Trade Manager', 'Cross-border M&A', 'Expat Manager'], fee: 200000, duration: '2 Years' },
+      {name: 'International Finance (ACCA)', whyChoose: '9 ACCA papers exempt. Global finance, IFRS, fintech. UK/US placement support.', eligibility: 'Graduation >40%', career: ['ACCA Professional', 'Global Finance Manager', 'Treasury Manager', 'Investment Analyst'], fee: 200000, duration: '2 Years' },
+      {name: 'Marketing & Sales Management', whyChoose: 'HUL/P&G/ITC live briefs. Brand analytics, retail, D2C. KPMG-certified brand modules.', eligibility: 'Graduation >40%', career: ['Brand Manager', 'Marketing Manager', 'Sales Director', 'CMO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'Production & Operations Management', whyChoose: 'Lean Six Sigma Green Belt. Industry 4.0, IoT, digital twin. Tata/Maruti/Mahindra projects.', eligibility: 'Graduation >40%', career: ['Operations Manager', 'Plant Head', 'Supply Chain Director', 'COO-track'], fee: 200000, duration: '2 Years' },
+      {name: 'Hospital & Healthcare Management', whyChoose: 'Apollo/Fortis/Max tie-ups. NABH/JCI, medical tourism, health insurance. Campus immersion.', eligibility: 'Graduation >40% (healthcare preferred)', career: ['Hospital Administrator', 'Healthcare Consultant', 'Medical Tourism Director', 'Health Tech Founder'], fee: 200000, duration: '2 Years' },
+      {name: 'Construction Project Management', whyChoose: 'PMI-aligned. Primavera, MS Project, BIM. L&T/Shapoorji/Godrej live projects.', eligibility: 'Graduation >40% (civil/arch preferred)', career: ['Project Manager', 'Construction Director', 'PMP Certified', 'Infrastructure Head'], fee: 200000, duration: '2 Years' },
+      {name: 'General Management', whyChoose: 'Rotational leadership. Cross-functional. CEO shadowing. Board simulation. Dual spec available.', eligibility: 'Graduation >40%', career: ['General Manager', 'Business Unit Head', 'Chief of Staff', 'COO'], fee: 200000, duration: '2 Years' }
+    ]
+  },
+  lpu: {
+    university: 'Lovely Professional University Online',
+    short: 'LPU Online',
+    specs: [
+      {name: 'Finance', whyChoose: '₹1.46L with 20% grant (₹2L actual). NSE/BSE certified. FinTech, valuation, investment banking.', eligibility: 'Bachelor 40-50%', career: ['Financial Analyst', 'Investment Banker', 'Corporate Finance', 'Wealth Manager'], fee: 146240, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'SHRM-aligned. People analytics, HR tech. LPUNEST/Jai Jawan scholarships. Dual spec.', eligibility: 'Bachelor 40-50%', career: ['HR Business Partner', 'Talent Acquisition Head', 'HR Analytics Lead', 'CHRO-track'], fee: 146240, duration: '2 Years' },
+      {name: 'Marketing', whyChoose: 'Digital + traditional. Brand analytics, D2C, retail. 12 specializations to choose from.', eligibility: 'Bachelor 40-50%', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketing Lead', 'Growth Manager'], fee: 146240, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean Six Sigma. Industry 4.0, supply chain analytics. Weekday/weekend batches.', eligibility: 'Bachelor 40-50%', career: ['Operations Manager', 'Plant Head', 'Supply Chain Director', 'Process Excellence Lead'], fee: 146240, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, R, Tableau, Power BI. AI/ML basics. Fractal/Genpact/EXL capstones.', eligibility: 'Bachelor 40-50% + quant', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'BI Manager'], fee: 146240, duration: '2 Years' },
+      {name: 'Digital Marketing', whyChoose: 'Meta/Google certified. Live ad budgets. SEO, performance, martech. 4 hrs/day live classes.', eligibility: 'Bachelor 40-50%', career: ['Digital Marketing Manager', 'Performance Marketer', 'SEO/SEM Lead', 'Growth Hacker'], fee: 146240, duration: '2 Years' },
+      {name: 'Data Science', whyChoose: 'AI/ML, MLOps, GenAI. Python, R, cloud ML. ₹1.17L grant (₹1.6L actual). New 2026 program.', eligibility: 'Bachelor 40-50% + quant', career: ['Data Scientist', 'ML Engineer', 'AI Product Manager', 'Data Science Manager'], fee: 117440, duration: '2 Years' },
+      {name: 'Information Technology', whyChoose: 'Cloud (Azure/AWS), DevOps, full-stack. Microsoft-aligned. Cybersecurity elective.', eligibility: 'Bachelor 40-50% + tech', career: ['IT Manager', 'Tech Lead', 'Cloud Architect', 'CTO-track'], fee: 146240, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Global trade, cross-border M&A, forex. 50+ countries student base. International immersion.', eligibility: 'Bachelor 40-50%', career: ['International Business Manager', 'Global Trade Manager', 'Export-Import Head', 'Cross-border Consultant'], fee: 146240, duration: '2 Years' },
+      {name: 'Banking & Financial Services', whyChoose: 'NSE/BSE, IRDA, mutual funds. FinTech, digital banking, wealth management.', eligibility: 'Bachelor 40-50%', career: ['Banking Manager', 'Wealth Manager', 'Risk Analyst', 'FinTech Product Manager'], fee: 146240, duration: '2 Years' },
+      {name: 'Healthcare & Hospital Management', whyChoose: 'Hospital admin, health insurance, medical tourism. Apollo/Fortis projects.', eligibility: 'Bachelor 40-50%', career: ['Hospital Administrator', 'Healthcare Operations', 'Medical Tourism', 'Health Policy'], fee: 146240, duration: '2 Years' },
+      {name: 'Logistics & Supply Chain Management', whyChoose: 'SAP MM/WM, control tower, last-mile. Delhivery/Blue Dart projects.', eligibility: 'Bachelor 40-50%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Lead', 'Operations Director'], fee: 146240, duration: '2 Years' }
+    ]
+  },
+  muj: {
+    university: 'Manipal University Jaipur Online',
+    short: 'MUJ Online',
+    specs: [
+      {name: 'Finance', whyChoose: 'Manipal legacy (70+ years). Coursera-style certs. Dual spec. Satya Nadella alumni network.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Investment Banker', 'Corporate Finance', 'Wealth Manager'], fee: 170000, duration: '2 Years' },
+      {name: 'Marketing', whyChoose: 'Brand analytics, digital, retail. Manipal brand equity. Corporate tie-ups for placements.', eligibility: 'Graduation 50%', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketing Lead', 'Growth Manager'], fee: 170000, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'People analytics, HR tech, org design. Career mentorship program. Global alumni.', eligibility: 'Graduation 50%', career: ['HR Business Partner', 'Talent Acquisition Head', 'HR Analytics Lead', 'CHRO-track'], fee: 170000, duration: '2 Years' },
+      {name: 'Analytics and Data Science', whyChoose: 'Python, R, ML, AI. Data-driven decision making. Industry projects with corporate partners.', eligibility: 'Graduation 50% + quant', career: ['Data Scientist', 'Business Analyst', 'Analytics Consultant', 'AI Product Manager'], fee: 170000, duration: '2 Years' },
+      {name: 'IT & FinTech', whyChoose: 'Blockchain, digital payments, regtech. Banking tech partnerships. Dual spec with Finance.', eligibility: 'Graduation 50% + tech', career: ['FinTech Product Manager', 'Blockchain Developer', 'Digital Payments Lead', 'RegTech Manager'], fee: 170000, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean, Six Sigma, supply chain analytics. Manufacturing + services. Manipal manufacturing network.', eligibility: 'Graduation 50%', career: ['Operations Manager', 'Plant Head', 'Supply Chain Director', 'Process Excellence Lead'], fee: 170000, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Global trade, forex, cross-border M&A. Manipal global campuses (Dubai, Malaysia).', eligibility: 'Graduation 50%', career: ['International Business Manager', 'Global Trade Manager', 'Export-Import Head', 'Cross-border Consultant'], fee: 170000, duration: '2 Years' },
+      {name: 'BFSI', whyChoose: 'Banking, insurance, fintech integrated. Regulatory, risk, digital banking. RBI/IRDA aligned.', eligibility: 'Graduation 50%', career: ['Banking Manager', 'Risk Manager', 'Insurance Product Manager', 'FinTech Lead'], fee: 170000, duration: '2 Years' },
+      {name: 'Project Management', whyChoose: 'PMI-aligned. PMP prep embedded. Agile, waterfall, hybrid. Construction/IT/healthcare tracks.', eligibility: 'Graduation 50%', career: ['Project Manager', 'Program Manager', 'PMO Director', 'PMP Certified'], fee: 170000, duration: '2 Years' },
+      {name: 'Information System Management', whyChoose: 'IT governance, enterprise architecture, digital strategy. CIO-track curriculum.', eligibility: 'Graduation 50% + tech', career: ['IT Manager', 'Enterprise Architect', 'Digital Transformation Lead', 'CIO-track'], fee: 170000, duration: '2 Years' },
+      {name: 'Supply Chain Management', whyChoose: 'End-to-end SCM, control tower, blockchain in SCM. Manufacturing + retail.', eligibility: 'Graduation 50%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Director', 'SCM Consultant'], fee: 170000, duration: '2 Years' },
+      {name: 'Banking, Finance', whyChoose: 'Corporate banking, investment banking, treasury. Manipal finance legacy.', eligibility: 'Graduation 50%', career: ['Corporate Banker', 'Investment Banker', 'Treasury Manager', 'Wealth Manager'], fee: 170000, duration: '2 Years' },
+      {name: 'Dual Specialization', whyChoose: 'Any 2 from 13. Best of both worlds. Career mentorship for hybrid roles.', eligibility: 'Graduation 50%', career: ['Hybrid Role Specialist', 'Cross-functional Leader', 'General Manager', 'Entrepreneur'], fee: 170000, duration: '2 Years' }
+    ]
+  },
+  smu: {
+    university: 'Sikkim Manipal University Online',
+    short: 'SMU Online',
+    specs: [
+      {name: 'Marketing Management', whyChoose: 'Trusted since 2000s. Large IT/BFSI alumni. Dual spec option. Affordable ₹80K-1.2L.', eligibility: 'Graduation 50%', career: ['Marketing Manager', 'Brand Manager', 'Sales Manager', 'Digital Marketer'], fee: 120000, duration: '2 Years' },
+      {name: 'Finance Management', whyChoose: 'Corporate finance, banking, insurance. Proven placement in BFSI. Alumni network.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Credit Manager', 'Treasury Analyst', 'Finance Manager'], fee: 120000, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'Talent management, IR, HR analytics. Large alumni base in HR roles. Flexible schedule.', eligibility: 'Graduation 50%', career: ['HR Manager', 'Talent Acquisition Lead', 'HR Business Partner', 'L&D Head'], fee: 120000, duration: '2 Years' },
+      {name: 'Information Systems Management', whyChoose: 'IT management, systems analysis, e-commerce. IT/BFSI alumni strength. EduNxt LMS.', eligibility: 'Graduation 50% + tech', career: ['IT Manager', 'Systems Analyst', 'E-commerce Manager', 'Digital Transformation Lead'], fee: 120000, duration: '2 Years' }
+    ]
+  },
+  gla: {
+    university: 'GLA University Online',
+    short: 'GLA Online',
+    specs: [
+      {name: 'Banking & Financial Services', whyChoose: '₹1.05L MBA. No-cost EMI. Accessible eligibility (~30%). Banking + fintech focus.', eligibility: 'Graduation ~30%', career: ['Banking Manager', 'Credit Analyst', 'Risk Manager', 'FinTech Product Manager'], fee: 105000, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, Tableau, Power BI. Data-driven decisions. Affordable analytics MBA.', eligibility: 'Graduation ~30% + quant', career: ['Business Analyst', 'Data Analyst', 'BI Developer', 'Analytics Consultant'], fee: 105000, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean, Six Sigma, supply chain. Process excellence. Low barrier entry.', eligibility: 'Graduation ~30%', career: ['Operations Manager', 'Plant Head', 'Supply Chain Analyst', 'Process Improvement Lead'], fee: 105000, duration: '2 Years' },
+      {name: 'Supply Chain Management', whyChoose: 'Procurement, logistics, inventory. SCM analytics. No-cost EMI.', eligibility: 'Graduation ~30%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Lead', 'Operations Director'], fee: 105000, duration: '2 Years' },
+      {name: 'Finance Management', whyChoose: 'Corporate finance, valuation, treasury. Low barrier. EMI options.', eligibility: 'Graduation ~30%', career: ['Financial Analyst', 'Corporate Finance', 'Treasury Analyst', 'Finance Manager'], fee: 105000, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'Talent, IR, HR analytics. Accessible eligibility. Affordable HR MBA.', eligibility: 'Graduation ~30%', career: ['HR Manager', 'Talent Acquisition', 'HR Operations', 'L&D Lead'], fee: 105000, duration: '2 Years' },
+      {name: 'Information Technology Management', whyChoose: 'IT strategy, digital transformation, IT governance. Tech + management blend.', eligibility: 'Graduation ~30% + tech', career: ['IT Manager', 'Tech Consultant', 'Digital Transformation Lead', 'CTO-track'], fee: 105000, duration: '2 Years' },
+      {name: 'Marketing Management', whyChoose: 'Brand, digital, consumer behavior. Brand analytics. Low cost marketing MBA.', eligibility: 'Graduation ~30%', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketer', 'Growth Manager'], fee: 105000, duration: '2 Years' },
+      {name: 'International Business', whyChoose: 'Global trade, forex, cross-border. Accessible international MBA.', eligibility: 'Graduation ~30%', career: ['IB Manager', 'Export Manager', 'Global Sourcing', 'Trade Compliance'], fee: 105000, duration: '2 Years' }
+    ]
+  },
+  upes: {
+    university: 'UPES Online',
+    short: 'UPES Online',
+    specs: [
+      {name: 'International Business', whyChoose: 'Global trade, market entry, cross-cultural. Energy/infra sector focus. Sector-specialist university.', eligibility: 'Graduation', career: ['International Business Manager', 'Global Strategy Consultant', 'Export-Import Head', 'Cross-border M&A'], fee: 0, duration: '2 Years' },
+      {name: 'Digital Business', whyChoose: 'E-commerce, digital transformation, fintech, analytics. UPES tech-energy blend.', eligibility: 'Graduation', career: ['Digital Strategy Lead', 'Product Manager', 'FinTech Analyst', 'E-commerce Head'], fee: 0, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, ML, predictive modeling, visualization. Energy/data focus. Sector-relevant.', eligibility: 'Graduation + quant', career: ['Business Analyst', 'Data Scientist', 'Analytics Manager', 'Data Strategy Lead'], fee: 0, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean, production planning, service operations. Energy/infra operations focus.', eligibility: 'Graduation', career: ['Operations Manager', 'Supply Chain Analyst', 'Process Improvement', 'Plant Manager'], fee: 0, duration: '2 Years' },
+      {name: 'Financial Management', whyChoose: 'Corporate finance, fintech, valuation, risk. Energy finance specialization.', eligibility: 'Graduation', career: ['Financial Analyst', 'Corporate Finance', 'Investment Banking', 'Energy Finance'], fee: 0, duration: '2 Years' },
+      {name: 'Logistics & Supply Chain', whyChoose: 'Procurement, logistics tech, distribution. Infra/logistics sector expertise.', eligibility: 'Graduation', career: ['Supply Chain Manager', 'Logistics Coordinator', 'Procurement Specialist', 'Distribution Head'], fee: 0, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'Talent, workforce planning, HR analytics. Energy sector HR challenges.', eligibility: 'Graduation', career: ['HR Manager', 'Talent Acquisition Lead', 'Org Development', 'HR Analytics Lead'], fee: 0, duration: '2 Years' },
+      {name: 'Marketing Management', whyChoose: 'Digital, brand, consumer behavior, research. Energy/infra marketing niche.', eligibility: 'Graduation', career: ['Marketing Manager', 'Brand Strategist', 'Digital Marketing Specialist', 'Growth Manager'], fee: 0, duration: '2 Years' },
+      {name: 'Infrastructure Management', whyChoose: 'Urban infra, PPP, project finance, smart cities. UPES core strength.', eligibility: 'Graduation', career: ['Infra Project Manager', 'Urban Planner', 'PPP Analyst', 'Smart City Consultant'], fee: 0, duration: '2 Years' },
+      {name: 'Oil & Gas Management', whyChoose: 'Hydrocarbon economics, upstream/downstream, EHS, energy finance. UPES flagship.', eligibility: 'Graduation', career: ['Oil & Gas Analyst', 'Energy Project Manager', 'Regulatory Affairs', 'Energy Finance'], fee: 0, duration: '2 Years' },
+      {name: 'Power Management', whyChoose: 'Power sector economics, financing, pricing, trading. India\'s energy transition.', eligibility: 'Graduation', career: ['Power Sector Manager', 'Energy Project Finance', 'Utility Operations', 'Power Trading'], fee: 0, duration: '2 Years' }
+    ]
+  },
+  nmims: {
+    university: "NMIMS Online (SVKM's NMIMS)",
+    short: 'NMIMS Online',
+    specs: [
+      {name: 'Marketing', whyChoose: 'AACSB parent. Premium Mumbai brand. WES recognised. Verify UGC-DEB status (2023 history).', eligibility: 'Graduation', career: ['Brand Manager', 'Marketing Manager', 'Digital Marketing Lead', 'CMO-track'], fee: 210000, duration: '2 Years' },
+      {name: 'Business Management', whyChoose: 'General management with AACSB rigor. Leadership, strategy, consulting prep.', eligibility: 'Graduation', career: ['General Manager', 'Strategy Consultant', 'Business Unit Head', 'Entrepreneur'], fee: 210000, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Corporate finance, valuation, fintech, investments. Mumbai finance hub access.', eligibility: 'Graduation', career: ['Financial Analyst', 'Investment Banker', 'Corporate Finance', 'Wealth Manager'], fee: 210000, duration: '2 Years' },
+      {name: 'Human Resources', whyChoose: 'SHRM/AACSB aligned. HR analytics, org design, talent. Premium HR network.', eligibility: 'Graduation', career: ['HR Business Partner', 'Talent Acquisition Head', 'HR Analytics Lead', 'CHRO-track'], fee: 210000, duration: '2 Years' },
+      {name: 'Operations & Data Sciences', whyChoose: 'Analytics + operations hybrid. Python, ML, supply chain. Data-driven ops.', eligibility: 'Graduation + quant', career: ['Operations Manager', 'Analytics Consultant', 'Supply Chain Director', 'COO-track'], fee: 210000, duration: '2 Years' },
+      {name: 'Information Technology Management', whyChoose: 'IT strategy, digital transformation, cybersecurity. Tech-management blend.', eligibility: 'Graduation + tech', career: ['IT Manager', 'Digital Transformation Lead', 'CTO-track', 'Tech Consultant'], fee: 210000, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, R, ML, visualization, BI. Data-driven strategy. Premium analytics brand.', eligibility: 'Graduation + quant', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'CDO-track'], fee: 210000, duration: '2 Years' }
+    ]
+  },
+  vgu: {
+    university: 'Vivekananda Global University Online',
+    short: 'VGU Online',
+    specs: [
+      {name: 'Human Resource Management', whyChoose: 'NAAC A+, 4 free certs (ICA, Zoho, Cambridge), Coursera premium, AI interview prep, paid internships.', eligibility: 'Graduation', career: ['HR Manager', 'Talent Acquisition', 'HR Analytics', 'L&D Lead'], fee: 127500, duration: '2 Years' },
+      {name: 'Marketing Management', whyChoose: 'Brand, digital, consumer behavior. AI-powered marketing tools. Industry projects.', eligibility: 'Graduation', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketer', 'Growth Manager'], fee: 127500, duration: '2 Years' },
+      {name: 'Financial Management', whyChoose: 'Corporate finance, fintech, valuation. Banking partnerships. AI-powered finance tools.', eligibility: 'Graduation', career: ['Financial Analyst', 'Corporate Finance', 'FinTech Product Manager', 'Wealth Manager'], fee: 127500, duration: '2 Years' },
+      {name: 'Healthcare Management', whyChoose: 'Hospital admin, health insurance, medical tourism. Growing sector. AI health tools.', eligibility: 'Graduation', career: ['Hospital Administrator', 'Healthcare Operations', 'Medical Tourism', 'Health Tech Founder'], fee: 127500, duration: '2 Years' },
+      {name: 'Agri-Business', whyChoose: 'Farm-to-fork, agri-fintech, commodity trading. Rajasthan agri-ecosystem.', eligibility: 'Graduation', career: ['Agri-Business Manager', 'Commodity Trader', 'Agri-Fintech Founder', 'Food Supply Chain Head'], fee: 127500, duration: '2 Years' },
+      {name: 'Operations Management', whyChoose: 'Lean, Six Sigma, supply chain. Manufacturing + services. Industry 4.0.', eligibility: 'Graduation', career: ['Operations Manager', 'Plant Head', 'Supply Chain Director', 'Process Excellence Lead'], fee: 127500, duration: '2 Years' },
+      {name: 'Information Technology Management', whyChoose: 'Cloud, cybersecurity, IT governance, digital strategy. AI interview prep included.', eligibility: 'Graduation + tech', career: ['IT Manager', 'Tech Consultant', 'Cybersecurity Lead', 'CTO-track'], fee: 127500, duration: '2 Years' },
+      {name: 'International Business Management', whyChoose: 'Global trade, forex, cross-border M&A. WES recognised. International careers.', eligibility: 'Graduation', career: ['International Business Manager', 'Global Trade Manager', 'Export-Import Head', 'Cross-border Consultant'], fee: 127500, duration: '2 Years' }
+    ]
+  },
+  dsu: {
+    university: 'Dayananda Sagar University Online',
+    short: 'DSU Online',
+    specs: [
+      {name: 'Financial Management', whyChoose: 'Bengaluru tech hub. UGC-entitled. NAAC A+. Major+minor flexibility. Paperless admissions.', eligibility: 'Graduation', career: ['Financial Analyst', 'Corporate Finance', 'Investment Analyst', 'Wealth Manager'], fee: 0, duration: '2 Years' },
+      {name: 'Marketing Management', whyChoose: 'Digital-first. Brand analytics, D2C, martech. Bengaluru startup ecosystem access.', eligibility: 'Graduation', career: ['Marketing Manager', 'Brand Manager', 'Digital Marketing Lead', 'Growth Manager'], fee: 0, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'Talent, HR analytics, org design. HR tech. Bengaluru HR community access.', eligibility: 'Graduation', career: ['HR Manager', 'Talent Acquisition', 'HR Analytics', 'L&D Lead'], fee: 0, duration: '2 Years' },
+      {name: 'IT & Systems Management', whyChoose: 'Enterprise architecture, IT governance, digital strategy. Bengaluru IT capital advantage.', eligibility: 'Graduation + tech', career: ['IT Manager', 'Enterprise Architect', 'Digital Transformation Lead', 'CIO-track'], fee: 0, duration: '2 Years' },
+      {name: 'Supply Chain Management', whyChoose: 'End-to-end SCM, logistics tech, procurement. Manufacturing + e-commerce.', eligibility: 'Graduation', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Director', 'SCM Consultant'], fee: 0, duration: '2 Years' },
+      {name: 'Entrepreneurship Management', whyChoose: 'Startup strategy, venture financing, business models. Bengaluru startup capital. Incubator access.', eligibility: 'Graduation', career: ['Founder', 'Venture Analyst', 'Startup CXO', 'Innovation Head'], fee: 0, duration: '2 Years' },
+      {name: 'Business Analytics', whyChoose: 'Python, ML, BI, data visualization. Data-driven decisions. Bengaluru analytics hub.', eligibility: 'Graduation + quant', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'CDO-track'], fee: 0, duration: '2 Years' },
+      {name: 'Artificial Intelligence (AI)', whyChoose: 'AI strategy, ML applications, AI ethics. Generative AI, MLOps. Bengaluru AI ecosystem.', eligibility: 'Graduation + tech', career: ['AI Product Manager', 'ML Engineer', 'AI Strategy Lead', 'Chief AI Officer'], fee: 0, duration: '2 Years' }
+    ]
+  },
+  arka: {
+    university: 'Arka Jain University Online',
+    short: 'Arka Jain Online',
+    specs: [
+      {name: 'Marketing', whyChoose: 'NAAC A in Jharkhand/Bihar/WB region. Affordable (~₹1.08L). Dual spec option. Flexible for working pros.', eligibility: 'Graduation 50% (45% SC/ST)', career: ['Marketing Manager', 'Brand Manager', 'Sales Manager', 'Digital Marketer'], fee: 108500, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Corporate finance, banking, fintech. Low cost. Eastern India focus.', eligibility: 'Graduation 50%', career: ['Financial Analyst', 'Credit Manager', 'Banking Manager', 'Finance Manager'], fee: 108500, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'Talent, IR, HR analytics. Affordable. JGI Group network.', eligibility: 'Graduation 50%', career: ['HR Manager', 'Talent Acquisition', 'HR Operations', 'L&D Lead'], fee: 108500, duration: '2 Years' },
+      {name: 'Data Analytics & AI', whyChoose: 'Python, ML, analytics, AI basics. Emerging tech at budget price. Dual spec.', eligibility: 'Graduation 50% + quant', career: ['Data Analyst', 'Business Analyst', 'AI Associate', 'Analytics Consultant'], fee: 108500, duration: '2 Years' },
+      {name: 'Operations & Supply Chain Management', whyChoose: 'Lean, SCM, logistics. Eastern industrial corridor. Affordable operations MBA.', eligibility: 'Graduation 50%', career: ['Operations Manager', 'Supply Chain Manager', 'Logistics Head', 'Plant Manager'], fee: 108500, duration: '2 Years' },
+      {name: 'Project Management', whyChoose: 'PMI-aligned. Agile, waterfall, hybrid. Construction/IT tracks. Budget PMP prep.', eligibility: 'Graduation 50%', career: ['Project Manager', 'Program Manager', 'PMO Lead', 'PMP Certified'], fee: 108500, duration: '2 Years' },
+      {name: 'Healthcare Management', whyChoose: 'Hospital admin, health insurance, medical tourism. Jharkhand healthcare growth.', eligibility: 'Graduation 50%', career: ['Hospital Administrator', 'Healthcare Operations', 'Medical Tourism', 'Health Policy Analyst'], fee: 108500, duration: '2 Years' }
+    ]
+  },
+  bvdu: {
+    university: 'Bharati Vidyapeeth (Deemed) University Online',
+    short: 'BVDU Online',
+    specs: [
+      {name: 'Marketing', whyChoose: '38+ years deemed university. NAAC A++ (2024). UGC Category-I. 10+ MBA specs. No-cost EMI 16 months.', eligibility: 'Graduation 40%', career: ['Marketing Manager', 'Brand Manager', 'Sales Director', 'CMO-track'], fee: 189400, duration: '2 Years' },
+      {name: 'Human Resource Management', whyChoose: 'HR analytics, talent, org design. Deemed university prestige. Healthcare/management focus.', eligibility: 'Graduation 40%', career: ['HR Manager', 'Talent Acquisition Head', 'HR Business Partner', 'CHRO-track'], fee: 189400, duration: '2 Years' },
+      {name: 'Healthcare Management', whyChoose: 'Hospital admin, health policy, medical tourism. BVDU healthcare legacy. Event mgmt also.', eligibility: 'Graduation 40% (healthcare preferred)', career: ['Hospital Administrator', 'Healthcare Consultant', 'Medical Tourism Director', 'Health Policy'], fee: 189400, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Corporate finance, banking, fintech, valuation. 16-month no-cost EMI. Pune finance hub.', eligibility: 'Graduation 40%', career: ['Financial Analyst', 'Investment Banker', 'Corporate Finance', 'Treasury Manager'], fee: 189400, duration: '2 Years' }
+    ]
+  },
+  dpu: {
+    university: 'Dr. D. Y. Patil University Online',
+    short: 'DPU Online',
+    specs: [
+      {name: 'Marketing & Sales Management', whyChoose: 'NAAC A++ (3.64). 100% placement claim (₹5-20 LPA). 11 specializations. Deemed university.', eligibility: 'Graduation 40%', career: ['Marketing Manager', 'Sales Manager', 'Business Development', 'CMO-track'], fee: 189400, duration: '2 Years' },
+      {name: 'Human Resources & People Analytics', whyChoose: 'HR + analytics hybrid. People analytics focus. Pune HR industry connect.', eligibility: 'Graduation 40%', career: ['HR Business Partner', 'People Analytics Lead', 'Talent Acquisition Head', 'CHRO-track'], fee: 189400, duration: '2 Years' },
+      {name: 'Hospital & Healthcare Management', whyChoose: 'Medical admin, health insurance, medical tourism. Dr. D.Y. Patil medical college legacy.', eligibility: 'Graduation 40% (healthcare preferred)', career: ['Hospital Administrator', 'Healthcare Operations', 'Medical Tourism Director', 'Health Policy'], fee: 189400, duration: '2 Years' },
+      {name: 'Finance', whyChoose: 'Corporate finance, banking, fintech, valuation. Avanse no-cost EMI 16 months.', eligibility: 'Graduation 40%', career: ['Financial Analyst', 'Investment Banker', 'Corporate Finance', 'Wealth Manager'], fee: 189400, duration: '2 Years' },
+      {name: 'E-Commerce & Retail Management', whyChoose: 'D2C, omnichannel, marketplace, retail tech. Growing sector. Pune retail hub.', eligibility: 'Graduation 40%', career: ['E-commerce Manager', 'Retail Head', 'Marketplace Manager', 'D2C Founder'], fee: 189400, duration: '2 Years' },
+      {name: 'FinTech & Digital Banking', whyChoose: 'Digital payments, lending, wealthtech, regtech. RBI sandbox awareness. Pune fintech hub.', eligibility: 'Graduation 40% + tech/finance', career: ['FinTech Product Manager', 'Digital Payments Lead', 'Lending Head', 'RegTech Manager'], fee: 189400, duration: '2 Years' },
+      {name: 'Operations & Supply Chain Management', whyChoose: 'End-to-end SCM, logistics tech, procurement. Manufacturing + services. Pune industrial belt.', eligibility: 'Graduation 40%', career: ['Supply Chain Manager', 'Logistics Head', 'Procurement Director', 'Operations Director'], fee: 189400, duration: '2 Years' },
+      {name: 'Entrepreneurship & Venture Strategy', whyChoose: 'Startup strategy, venture financing, business models. Incubator access. Pune startup ecosystem.', eligibility: 'Graduation 40%', career: ['Founder', 'Venture Analyst', 'Startup CXO', 'Innovation Head'], fee: 189400, duration: '2 Years' },
+      {name: 'Digital Marketing & AI', whyChoose: 'AI-powered marketing, GenAI content, predictive analytics. Martech + AI blend.', eligibility: 'Graduation 40%', career: ['Digital Marketing Manager', 'AI Marketing Lead', 'Growth Hacker', 'Martech Product Manager'], fee: 189400, duration: '2 Years' },
+      {name: 'Data Science & Business Analytics', whyChoose: 'Python, ML, BI, predictive modeling. Data-driven strategy. Pune analytics hub.', eligibility: 'Graduation 40% + quant', career: ['Business Analyst', 'Data Scientist', 'Analytics Consultant', 'CDO-track'], fee: 189400, duration: '2 Years' },
+      {name: 'Product Management', whyChoose: 'Product lifecycle, PLG, metrics, experimentation. Tech product focus. Pune product community.', eligibility: 'Graduation 40% + tech', career: ['Product Manager', 'Senior PM', 'Group PM', 'CPO-track'], fee: 189400, duration: '2 Years' }
+    ]
+  }
+};
+
+// Fee note: fee = 0 means "verify on official portal" - these unis didn't have fees in our sheets
+
+var SPECS=[
+ ['Marketing','Entry 3–6; Exp. 8–18+','Marketing Manager, Brand Manager, Growth Marketer','HUL, ITC, P&G, Amazon, PepsiCo'],
+ ['Human Resource (HRM)','Entry 3–6; Exp. 8–18+','HR Business Partner, Talent Acquisition Manager','TCS, Infosys, Accenture, Deloitte, Amazon'],
+ ['International Business','Entry 3–6; Exp. 8–18+','IB Manager, Export Manager, Global Sourcing','DHL, Maersk, FedEx, KPMG'],
+ ['Entrepreneurship','Salaried 3–8; founder varies','Founder, BD Manager, Venture Analyst','Startups, incubators, family business'],
+ ['Finance','Entry 3–7; Exp. 8–20+','Financial Analyst, Credit/Risk Analyst','HDFC, ICICI, Axis, Deloitte, EY, KPMG'],
+ ['Business Analytics','Entry 4–8; Exp. 10–22+','Business/Data Analyst, BI Analyst, Consultant','Accenture, Amazon, Fractal, Genpact, TCS'],
+ ['Information Technology','Entry 4–8; Exp. 10–25+','IT PM, Tech Consultant, IT Ops Manager','TCS, Infosys, Wipro, HCLTech, Accenture'],
+ ['Banking & Insurance','Entry 3–6; Exp. 8–18+','Relationship Mgr, Underwriter, Branch Mgr','SBI, HDFC, ICICI, LIC, HDFC Life'],
+ ['Logistics & Supply Chain','Entry 3–6; Exp. 8–18+','Supply Chain / Procurement / Logistics Mgr','DHL, Maersk, Delhivary, Amazon, Flipkart'],
+ ['Hospital Management','Entry 3–6; Exp. 7–15+','Hospital Administrator, Ops Manager','Apollo, Fortis, Max, Manipal Hospitals'],
+ ['Event Management','Entry 2.5–5; Exp. 6–15+','Event / Conference / Exhibition Manager','Wizcraft, Percept, BookMyShow'],
+ ['Travel & Tourism','Entry 2.5–5; Exp. 6–15+','Tour Manager, Destination Manager','MakeMyTrip, Thomas Cook, Yatra, SOTC'],
+ ['Airlines & Airport Mgmt','Entry 3–6; Exp. 7–16+','Airport/Airline Ops Executive/Manager','IndiGo, Air India, GMR, Adani Airports'],
+ ['Operations Management','Entry 3.5–7; Exp. 8–20+','Ops Manager, Quality Manager, Planner','Amazon, Tata Motors, Maruti, Asian Paints'],
+ ['Digital Marketing','Entry 3–6; Exp. 7–18+','Digital/Performance/SEO Manager','Publicis, Dentsu, WPP, Schbang, GroupM'],
+ ['Retail Management','Entry 3–6; Exp. 7–18+','Store Manager, Category/Area Manager','Reliance Retail, DMart, Trent, IKEA'],
+ ['Disaster Management','Entry 3–6; Exp. 7–15+','DM Officer, Emergency Coordinator','NDMA programmes, SDMA, NGOs, UN agencies'],
+ ['Entertainment & Media','Entry 3–6; Exp. 8–20+','Media/Content/Production Manager','Netflix, Prime Video, JioStar, Zee, Sony'],
+ ['FinTech','Entry 4–8; Exp. 10–25+','FinTech Analyst, Payments Manager','Paytm, PhonePe, Razorpay, CRED, Groww'],
+ ['Data Science & AI','Entry 5–10; Exp. 12–30+','Data Scientist, ML Analyst, AI Consultant','Microsoft, Google, Amazon, Fractal, TCS']
+];
+var BROCHURES={
+ cu:['BA- JMC Brochure.pdf','BBA_BA (1).pdf','BCA GEN AI.pdf','BCA.pdf','MA English.pdf','MA JMC .pdf','MBA BA KPMG (1).pdf','MBA-Tripple Industry Certification PWC & PMI.pdf','MBA.pdf','MCA.pdf','MCA_Microsoft.pdf','MSC - Data Science.pdf','Onine CU - BBA (Gen AI).pdf','Onine CU - MA Economics Brochure.pdf','Onine CU - Msc Maths Brochure.pdf','Online BBA.pdf'],
+ shoolini:['BBA Brochure  1.pdf','BCA Brochure 1.pdf','BCOM (Hons.) Brochure  .pdf','MAJMC Brochure  .pdf','MBA Brochure 1 (1).pdf','MCA Brochure .pdf','MSc Data Science Brochure .pdf'],
+ uu:['brochure-ba.pdf','brochure-bba.pdf','brochure-bca.pdf','brochure-mba.pdf','brochure-mca.pdf'],
+ galgotias:['BBA Brochure 2026.pdf','BCA Brochure 2026.pdf','M.COM Brochure 2026.pdf','MA Eco Brochure 2026.pdf','MA English 2026.pdf','MA(Political Science) Brochure 2026.pdf','MBA Brochure 2026.pdf','MCA Brochure 2026.pdf'],
+amity:['Amity Brochure/Amity MBA Brochure.pdf','Amity Brochure/BA Brochure.pdf','Amity Brochure/BAJMC Brochure.pdf','Amity Brochure/BBA Brochure.pdf','Amity Brochure/BCA Brochure.pdf','Amity Brochure/BCOM Brochure.pdf','Amity Brochure/BCOM Hons Brochure.pdf','Amity Brochure/MCOM Brochure.pdf','Amity Brochure/MAJMC Brochure.pdf','Amity Brochure/MSC Data Science Brochure.pdf','Amity Brochure/MCA Brochure.pdf','Amity Brochure/MBA Business Analytics Brochure.pdf','Amity Brochure/MBA Data Science Brochure.pdf','Amity Brochure/MBA Digital Marketing Brochure.pdf','Amity Brochure/MBA Dual Specialisation Brochure.pdf','Amity Brochure/MBA ACCA Brochure.pdf','Amity Brochure/MBA Campus Immersion Brochure.pdf','Amity Brochure/BCA Cloud & Securities TCSion Brochure.pdf','Amity Brochure/BCA Data Analytics TCSion Brochure.pdf','Amity Brochure/BCA Data Engineering HCL Brochure.pdf','Amity Brochure/BCA Software Engineering HCL Brochure.pdf','Amity Brochure/BCOM ACCA Brochure.pdf','Amity Brochure/MCA - Cybersecurity HCL Brochure.pdf','Amity Brochure/MCA ML AI Brochure.pdf','Amity Brochure/MCA Blockchain Brochure.pdf','Amity Brochure/MCA AR VR TCSion Brochure.pdf','Amity Brochure/MCA Software Engineering HCL Brochure.pdf','Amity Brochure/MCOM Fintech Brochure.pdf','Amity Brochure/MBA General Management Brochure.pdf','Amity Brochure/MBA HRA Brochure.pdf','Amity Brochure/MBA Digital Enterpreneaurship Brochure.pdf','Amity Brochure/BBA + MBA Brochure.pdf','Amity Brochure/BCA + MCA Brochure.pdf','Amity Brochure/BCOM + MBA Brochure.pdf','Amity Brochure/MA Psychology Brochure.pdf','Amity Brochure/MA PPG Brochure.pdf','Amity Brochure/BA Malayalam Brochure.pdf'],
+ lpu:['LPU Online Programs Brochures Jan_27/MBA.pdf','LPU Online Programs Brochures Jan_27/MCA.pdf','LPU Online Programs Brochures Jan_27/BBA.pdf','LPU Online Programs Brochures Jan_27/BCA.pdf','LPU Online Programs Brochures Jan_27/B.A..pdf','LPU Online Programs Brochures Jan_27/M.A.pdf','LPU Online Programs Brochures Jan_27/M.Com.pdf','LPU Online Programs Brochures Jan_27/M.Sc Data Science.pdf','LPU Online Programs Brochures Jan_27/M.Sc Economics.pdf','LPU Online Programs Brochures Jan_27/M.Sc Mathematics.pdf','LPU Online Programs Brochures Jan_27/DBA.pdf','LPU Online Programs Brochures Jan_27/DCA.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Marketing.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_FINANCE.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_HR.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Business Analytics.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Data Science.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Digital Marketing.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Banking & Financial.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Hospital & Healthcare.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Information Tech.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_International Business.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Logistics & Supply Chain.pdf','LPU Online Programs Brochures Jan_27/MBA Specializations/MBA_Operations Management.pdf','LPU Online Programs Brochures Jan_27/MCA Specializations/1. ML & AI.pdf','LPU Online Programs Brochures Jan_27/MCA Specializations/2. Data Science.pdf','LPU Online Programs Brochures Jan_27/MCA Specializations/3. Cyber Security.pdf','LPU Online Programs Brochures Jan_27/MCA Specializations/4. Full stack development.pdf','LPU Online Programs Brochures Jan_27/MCA Specializations/5. AR VR.pdf','LPU Online Programs Brochures Jan_27/MA Specializations/M.A (English).pdf','LPU Online Programs Brochures Jan_27/MA Specializations/M.A (History).pdf','LPU Online Programs Brochures Jan_27/MA Specializations/M.A (Pol. Science).pdf','LPU Online Programs Brochures Jan_27/MA Specializations/M.A (Sociology).pdf','LPU-Online Prospectus (2026-27 Session).pdf'],
+ muj:['Manipal University Jaipur/MUJ-MBA.pdf','Manipal University Jaipur/MUJ-MCA.pdf','Manipal University Jaipur/MUJ-BBA.pdf','Manipal University Jaipur/MUJ-BCA.pdf','Manipal University Jaipur/MUJ-BCOM.pdf','Manipal University Jaipur/MUJ-Combined-Brochure.pdf','Manipal University Jaipur/MUJ-MSC-Mathematics.pdf','Manipal University Jaipur/Academic_Calendar.pdf'],
+ smu:['Sikkim Manipal University/SMU-MBA.pdf','Sikkim Manipal University/SMU-MCA.pdf','Sikkim Manipal University/SMU-BA.pdf','Sikkim Manipal University/SMU-BCOM.pdf','Sikkim Manipal University/SMU-MCOM.pdf','Sikkim Manipal University/SMU-MA.pdf','Sikkim Manipal University/SMU-MA-English.pdf','Sikkim Manipal University/SMU-MA-Political-Science.pdf','Sikkim Manipal University/SMU-MA-Sociology.pdf','Sikkim Manipal University/SMU-Combined-Brochure.pdf'],
+ gla:['GLA/BROCHURE GLA ONLINE MBA.pdf','GLA/BROCHURE GLA ONLINE MCA.pdf','GLA/BROCHURE GLA ONLINE BBA.pdf','GLA/BROCHURE GLA ONLINE BCA.pdf','GLA/BROCHURE GLA ONLINE B.COM.pdf'],
+ upes:['UPES/MBA-in-Business-Analytics.pdf','UPES/MBA-in-Power-Management.pdf','UPES/MBA-Oil-and-gas.pdf','UPES/MBA-in-Infrastructure-Management.pdf','UPES/MBA-in-Logistics-and-Supply-Chain-Management.pdf','UPES/MBA-in-operations-management.pdf','UPES/MBA (General) with Specialisation in Digital Business.pdf','UPES/MBA (General) with Specialisation in Financial Management.pdf','UPES/MBA (General) with Specialisation in Human Resource Management.pdf','UPES/MCA-Artificial Intelligence and Machine Learning.pdf','UPES/MCA-Data Science.pdf','UPES/MCA-Cyber Security and Forensics.pdf'],
+ nmims:['NMINS/MBA Brochure_Digital_M100126.pdf','NMINS/MBA_Wx_Brochure_Digital_M100126.pdf','NMINS/UG Brochure_Digital_M100126.pdf'],
+ vgu:['Vivekananda Global University/MBA  Brochure (2).pdf','Vivekananda Global University/MBA - IF  Brochure (2).pdf','Vivekananda Global University/MBA -DFAA (1).pdf','Vivekananda Global University/MBA One page brochure.pdf','Vivekananda Global University/MCA  Brochure (1).pdf','Vivekananda Global University/BBA  Brochure (1).pdf','Vivekananda Global University/BBA AAFT.pdf','Vivekananda Global University/BCA  Brochure (1).pdf','Vivekananda Global University/BA  Brochure (1).pdf','Vivekananda Global University/MA English  Brochure (1).pdf','Vivekananda Global University/MA-JMC Brochure.pdf','Vivekananda Global University/M.Sc Mathematics Brochure.pdf','Vivekananda Global University/Learners Guide.pdf'],
+ dsu:['DSU/DSU Online MBA Brochure.pdf','DSU/DSU Online MCA Brochure.pdf','DSU/DSU Online BBA Brochure.pdf','DSU/DSU Online BCA Brochure.pdf','DSU/DSU Online BCOM Brochure.pdf'],
+ arka:['Arka Jain/Online MBA Brochure (1).pdf','Arka Jain/Online MBA Dual Brochure (2).pdf','Arka Jain/Online BBA Brochure (1).pdf','Arka Jain/Online MCA Brochure (1).pdf','Arka Jain/AJU_Online_Brochure_6MB.pdf'],
+ bvdu:['BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MBA (for Web).pdf','BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 MCA (for Web).pdf','BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 BBA (for Web).pdf','BhartiyavidhyaPeeth University/Information Brochure Online Education January 2027 BCA (for Web).pdf'],
+ dpu:['DPU/DPU COL Prospectus July 2026 Batch.pdf','DPU/MBA PPR NEW STRUCTURE.pdf','DPU/DPU Jul_26 Fee Structure New.pdf','DPU/JULY 2026 LIVE LECTURE SCHEDULE.pdf','DPU/DPU EMI......pdf']
+};
+
+/* ============ STATE ============ */
+var shortlist=store('erp_short')||[], compareIds=store('erp_cmp')||[], leads=store('erp_leads')||[];
+var defaultRules=[
+ {k:'hi|hello|namaste',v:'Namaste, welcome to {brand}. I can help you shortlist the right online degree.\nTell me your goal — e.g. type MBA, BCA, or Fees for fee details.'},
+ {k:'fees|fee|price|cost',v:'Indicative total fees (Jan-2027):\n• Galgotias MBA ₹80,200 • MCA ₹84,200\n• Shoolini MBA ₹1,30,000 (Pay-After-Placement option available)\n• Uttaranchal MBA ₹1,03,600 • MCA ₹1,02,000\n• CU MBA ₹1,75,125 (with Early-Bird) • MCA ₹1,31,250\nType a course name (e.g. “BBA fees”) or APPLY to start.'},
+ {k:'brochure',v:'Sure — brochures for all 4 universities are in this portal under the Brochures tab, one PDF per course.\nTell me the course (MBA/BCA/BBA…) and I’ll share the exact university brochure here.'},
+ {k:'apply|admission|enroll',v:'Admission steps:\n1) Choose course + university\n2) Fill the official university application\n3) Upload documents (photo, ID, marksheets, graduation certificate)\n4) Pay application fee & confirm seat\nReply CALL and I’ll guide you on a quick call.'},
+ {k:'scholarship|discount|early bird',v:'Current offers (verify at counselling): CU Early-Bird up to 25% on select programmes; Shoolini early-bird + Pay-After-Placement; Uttaranchal 15–30% discount per sheet; Galgotias is already the lowest-fee option. Share your budget and I’ll shortlist within it.'},
+ {k:'mba',v:'Online MBA options:\n• Galgotias — ₹80,200 total (most affordable)\n• Uttaranchal — ₹1,03,600\n• Shoolini — ₹1,30,000 / Pay-After-Placement\n• CU — ₹1,75,125 with Early-Bird (PwC/PMI & KPMG tracks available)\nWhich specialisation interests you — Marketing, HR, Finance or Analytics?'},
+ {k:'bca|mca',v:'Computer programmes:\n• BCA: Galgotias ₹83,200 • Shoolini ₹96,000 • Uttaranchal ₹1,08,000 • CU ₹1,39,500 (EBD)\n• MCA: Galgotias ₹84,200 • Uttaranchal ₹1,02,000 • Shoolini ₹1,25,000 • CU ₹1,31,250 (EBD)\nAre you planning MCA after BCA, or joining directly after 12th?'},
+ {k:'call|callback',v:'Thank you! {counsellor} will call you shortly. Please share your preferred time, and keep your last marksheets handy for eligibility checking.'}
+];
+var rules=store('erp_rules')||defaultRules;
+function saveState(){ store('erp_short',shortlist); store('erp_cmp',compareIds); store('erp_leads',leads); store('erp_rules',rules); }
+function applySettingsUI(){
+ document.getElementById('brandName').innerHTML='<span>'+esc(brand())+'</span> — HigherEd ERP';
+ document.querySelectorAll('.inst').forEach(function(e){e.textContent=brand();});
+ var b=document.getElementById('sBrand'),c=document.getElementById('sCounsellor'),p=document.getElementById('sPhone');
+ if(b){b.value=brand();c.value=counsellor();p.value=waNum();}
+}
+function saveSettings(){ store('erp_brand',document.getElementById('sBrand').value.trim()||'Your Institute'); store('erp_counsellor',document.getElementById('sCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('sPhone').value.trim()); applySettingsUI(); alert('Settings saved. WhatsApp messages will now use “'+brand()+'”.'); }
+function openSettings(){ var m=document.getElementById('settingsModal'); document.getElementById('mBrand').value=brand(); document.getElementById('mCounsellor').value=counsellor(); document.getElementById('mPhone').value=waNum(); m.style.display='block'; }
+function saveFromModal(){ store('erp_brand',document.getElementById('mBrand').value.trim()||'Your Institute'); store('erp_counsellor',document.getElementById('mCounsellor').value.trim()||'Counsellor'); store('erp_phone',document.getElementById('mPhone').value.trim()); applySettingsUI(); document.getElementById('settingsModal').style.display='none'; }
+
+/* ============ NAV ============ */
+function showView(v){ document.querySelectorAll('.view').forEach(function(s){s.classList.remove('on');}); document.getElementById('view-'+v).classList.add('on'); document.querySelectorAll('.side button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);}); window.scrollTo(0,0); if(v==='compare')renderCompare(); }
+
+/* ============ RENDER: dashboard / universities ============ */
+function uniBadges(c){ var u=UNIS[c.u]; return '<span class="badge">'+esc(u.naac)+'</span><span class="badge g">UGC-DEB Entitled ✓</span><span class="badge o">'+esc(u.nirf)+'</span>'; }
+function brochureUrl(c){ return c.b?('brochures/'+c.u+'/'+encodeURI(c.b)):''; }
+function renderDashboard(){
+ var fees=COURSES.map(function(c){return c.fee;}).filter(function(x){return x>0;}); var minF=Math.min.apply(null,fees),maxF=Math.max.apply(null,fees);
+ document.getElementById('stats').innerHTML=
+  '<div class="stat"><b>'+COURSES.length+'</b><span>PROGRAMMES LISTED</span></div>'+
+  '<div class="stat"><b>16</b><span>UNIVERSITIES</span></div>'+
+  '<div class="stat"><b>'+Object.keys(SPECIALIZATIONS).reduce(function(a,k){return a+SPECIALIZATIONS[k].specs.length;},0)+'</b><span>SPECIALISATIONS DETAILED</span></div>'+
+  '<div class="stat"><b>'+inr(minF)+' – '+inr(maxF)+'</b><span>TOTAL FEE RANGE</span></div>'+
+  '<div class="stat"><b>'+shortlist.length+'</b><span>SHORTLISTED COURSES</span></div>'+
+  '<div class="stat"><b>'+leads.length+'</b><span>LEADS CAPTURED</span></div>';
+ document.getElementById('uniCards').innerHTML=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});var pos=cs.map(function(c){return c.fee;}).filter(function(x){return x>0;});var mn=pos.length?Math.min.apply(null,pos):0;
+  return '<div class="card"><h3>'+esc(u.name)+'</h3><p>'+esc(u.city)+'</p><div><span class="badge g">'+esc(u.naac)+'</span><span class="badge">UGC-DEB Entitled</span><span class="badge o">'+esc(u.nirf)+'</span></div><p>'+esc(u.usp)+'</p><p><b>'+cs.length+' programmes</b> • Fees from <b>'+(mn?inr(mn):'see official site')+'</b></p><div class="row"><button class="btn dark sm" onclick="filterUni(\''+k+'\')">View courses</button><a class="btn sec sm" style="text-decoration:none" href="'+u.apply+'" target="_blank" rel="noopener">Official site</a></div></div>';}).join('');
+}
+function filterUni(k){ document.getElementById('fUni').value=k; showView('courses'); renderCourses(); }
+function renderUniversities(){
+ document.getElementById('uniDetail').innerHTML=Object.keys(UNIS).map(function(k){var u=UNIS[k];
+  return '<div class="card"><h3>'+esc(u.name)+'</h3><p><b>'+esc(u.city)+'</b></p>'+
+  '<div class="kv"><b>UGC / UGC-DEB</b><span>'+esc(u.ugc)+'</span><b>NAAC</b><span>'+esc(u.naac)+'</span><b>NIRF</b><span>'+esc(u.nirf)+'</span><b>Official website</b><span><a href="'+u.site+'" target="_blank" rel="noopener">'+esc(u.site)+'</a></span><b>Apply online</b><span><a href="'+u.apply+'" target="_blank" rel="noopener">'+esc(u.apply)+'</a></span><b>Learning platform</b><span>'+esc(u.lms)+'</span><b>Registration</b><span>'+esc(u.reg)+'</span><b>Loan / EMI</b><span>'+esc(u.loan)+'</span><b>Career help</b><span>'+esc(u.career)+'</span></div>'+
+  '<p style="margin-top:10px">'+esc(u.usp)+'</p><div class="row"><button class="btn dark sm" onclick="filterUni(\''+k+'\')">See programmes & fees</button><button class="btn wa sm" onclick="shareUniWA(\''+k+'\')">WhatsApp this university</button></div></div>';}).join('');
+ var rows=Object.keys(UNIS).map(function(k){var u=UNIS[k];var cs=COURSES.filter(function(c){return c.u===k;});return '<tr><td><b>'+esc(u.short)+'</b><br><span class="small">'+esc(u.city)+'</span></td><td>'+esc(u.ugc)+'</td><td>'+esc(u.naac)+'</td><td>'+esc(u.nirf)+'</td><td>'+cs.length+'</td><td>'+inr(Math.min.apply(null,cs.map(function(c){return c.fee;})))+' onwards</td></tr>';}).join('');
+ document.getElementById('accredTable').innerHTML='<tr><th>University</th><th>UGC / UGC-DEB</th><th>NAAC</th><th>NIRF</th><th>Programmes here</th><th>Fee from</th></tr>'+rows;
+}
+
+/* ============ RENDER: courses / compare ============ */
+function updateCounts(){ document.getElementById('shortCount').textContent=''+shortlist.length; document.getElementById('shortCount2').textContent=shortlist.length; }
+function courseText(c){ var u=UNIS[c.u]; return c.n+(c.s?' ('+c.s+')':'')+' — '+u.name+'\nTotal fee: '+inr(c.fee)+' ('+c.dur+') • Semester fee: '+inr(c.sem)+'\nEligibility: '+c.el+'\n'+u.naac+' • UGC-DEB entitled\nBrochure & apply links: see the '+brand()+' portal.'; }
+function renderCourses(){
+ var t=(document.getElementById('fText').value||'').toLowerCase(), u=document.getElementById('fUni').value, l=document.getElementById('fLevel').value, mf=Number(document.getElementById('fFee').value||0);
+ var list=COURSES.filter(function(c){ return (!u||c.u===u)&&(!l||c.lvl===l)&&(!mf||c.fee<=mf)&&(!t||(c.n+' '+c.s+' '+UNIS[c.u].name).toLowerCase().indexOf(t)>-1); });
+ document.getElementById('noCourses').style.display=list.length?'none':'block';
+ document.getElementById('courseGrid').innerHTML=list.map(function(c){var un=UNIS[c.u];var isS=shortlist.indexOf(c.id)>-1,isC=compareIds.indexOf(c.id)>-1;
+  return '<div class="card'+(isS?' shot':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><span class="badge" style="background:#0f2a44;color:#fff">'+esc(un.short)+'</span><span class="badge g">'+c.lvl+' • '+esc(c.dur)+'</span></div>'+
+  '<h3 style="margin-top:8px">'+esc(c.n)+'</h3><p style="margin:0">'+esc(c.s||'')+'</p><div style="margin:6px 0">'+uniBadges(c)+'</div>'+
+  '<div class="fee">'+(c.fee?inr(c.fee)+' <small>total'+(c.sem?' • '+inr(c.sem)+'/sem':'')+'</small>':'<small>Fee on official site - verify before quoting</small>')+'</div>'+
+  '<p><b>Eligibility:</b> '+esc(c.el)+'<br>'+esc(c.notes||'')+'</p>'+
+  '<div class="row"><button class="btn sm '+(isS?'wa':'dark')+'" onclick="toggleShort(\''+c.id+'\')">'+(isS?'Shortlisted':'Shortlist')+'</button>'+
+  '<label style="font-size:13px"><input type="checkbox" '+(isC?'checked':'')+' onchange="toggleCompare(\''+c.id+'\',this.checked)"> Compare</label></div>'+
+  '<div class="row">'+(c.b?'<a class="btn sec sm" style="text-decoration:none" href="'+brochureUrl(c)+'" target="_blank" rel="noopener">Brochure</a>':'<span class="small">Brochure on request</span>')+
+  '<a class="btn sec sm" style="text-decoration:none" href="'+un.apply+'" target="_blank" rel="noopener">Apply</a>'+
+  '<a class="btn wa sm" style="text-decoration:none" href="'+waLink(courseText(c))+'" target="_blank" rel="noopener">WhatsApp</a></div></div>';}).join('');
+ updateCounts();
+}
+function clearFilters(){ document.getElementById('fText').value='';document.getElementById('fUni').value='';document.getElementById('fLevel').value='';document.getElementById('fFee').value='';renderCourses(); }
+function toggleShort(id){ var i=shortlist.indexOf(id); if(i>-1)shortlist.splice(i,1); else shortlist.push(id); saveState(); renderCourses(); renderDashboard(); }
+function toggleCompare(id,on){ var i=compareIds.indexOf(id); if(on&&i<0){ if(compareIds.length>=4){alert('Compare up to 4 courses. Remove one first.');renderCourses();return;} compareIds.push(id);} if(!on&&i>-1)compareIds.splice(i,1); saveState(); renderCourses(); }
+function renderCompare(){
+ var cs=compareIds.map(function(id){return COURSES.filter(function(c){return c.id===id;})[0];}).filter(Boolean);
+ if(!cs.length){ document.getElementById('compareWrap').innerHTML='<div class="note">Nothing selected yet. Shortlist a course on the Courses tab and tick Compare on up to four courses.</div>'; return; }
+ function row(label,fn){ return '<tr><th style="background:#eef2f7;color:#0f2a44">'+label+'</th>'+cs.map(function(c){return '<td>'+fn(c)+'</td>';}).join('')+'</tr>'; }
+ var html='<div class="tblwrap"><table><tr><th></th>'+cs.map(function(c){return '<td style="background:#0f2a44;color:#fff"><b>'+esc(c.n)+'</b><br><span style="font-size:12px">'+esc(UNIS[c.u].name)+'</span></td>';}).join('')+'</tr>'+
+  row('Total fee',function(c){return '<b>'+inr(c.fee)+'</b>';})+row('Per semester',function(c){return inr(c.sem);})+
+  row('Level / Duration',function(c){return c.lvl+' • '+esc(c.dur);})+row('Eligibility',function(c){return esc(c.el);})+
+  row('NAAC',function(c){return esc(UNIS[c.u].naac);})+row('UGC-DEB',function(c){return 'Entitled ✓';})+
+  row('NIRF',function(c){return esc(UNIS[c.u].nirf);})+row('Specialisations / notes',function(c){return esc(c.s)+'<br><span class="small">'+esc(c.notes||'')+'</span>';})+
+  row('Links',function(c){return (c.b?'<a href="'+brochureUrl(c)+'" target="_blank" rel="noopener">Brochure PDF</a><br>':'')+'<a href="'+UNIS[c.u].apply+'" target="_blank" rel="noopener">Official apply page</a>';})+
+  row('Action',function(c){return '<a class="btn wa sm" style="text-decoration:none" href="'+waLink(courseText(c))+'" target="_blank" rel="noopener">Send on WhatsApp</a>';})+'</table></div>'+
+  '<div class="row" style="margin-top:12px"><button class="btn wa" onclick="shareCompareWA()">WhatsApp this comparison</button></div>';
+ document.getElementById('compareWrap').innerHTML=html;
+}
+function shortlistCourses(){ return shortlist.map(function(id){return COURSES.filter(function(c){return c.id===id;})[0];}).filter(Boolean); }
+function shareShortlistWA(){ var cs=shortlistCourses(); if(!cs.length){alert('Shortlist at least one course first, using the Shortlist button on any course card.');showView('courses');return;}
+ var txt='Namaste! I shortlisted these online programmes for you via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' — '+UNIS[c.u].short+'\n   Total '+inr(c.fee)+' • '+inr(c.sem)+'/semester • '+UNIS[c.u].naac+' • UGC-DEB entitled';}).join('\n\n')+'\n\nReply with the course name for its brochure, or CALL for a counselling call. — '+counsellor()+', '+brand();
+ window.open(waLink(txt),'_blank'); }
+function shareCompareWA(){ var cs=compareIds.map(function(id){return COURSES.filter(function(c){return c.id===id;})[0];}).filter(Boolean); if(!cs.length)return;
+ var txt='Comparison via '+brand()+':\n\n'+cs.map(function(c,i){return (i+1)+'. '+c.n+' ('+UNIS[c.u].short+') — Total '+inr(c.fee)+', '+inr(c.sem)+'/sem, '+c.dur+', '+UNIS[c.u].naac+'. Brochure: '+c.b+' on the portal.';}).join('\n\n')+'\n\nWhich one shall we provisionally shortlist for documents? — '+counsellor();
+ window.open(waLink(txt),'_blank'); }
+function shareUniWA(k){ var u=UNIS[k]; var cs=COURSES.filter(function(c){return c.u===k;});
+ var txt='Why '+u.name+'?\n• '+u.ugc+'\n• '+u.naac+'\n• '+u.nirf+'\n• '+u.usp+'\n\nProgrammes here: '+cs.map(function(c){return c.n+' ('+inr(c.fee)+')';}).join(', ')+'\nApply: '+u.apply+'\n— '+counsellor()+', '+brand();
+ window.open(waLink(txt),'_blank'); }
+
+/* ============ RENDER: specs / brochures ============ */
+function renderSpecs(){ var q=(document.getElementById('specSearch').value||'').toLowerCase();
+ var rows=SPECS.filter(function(s){return !q||s.join(' ').toLowerCase().indexOf(q)>-1;}).map(function(s){return '<tr><td><b>'+esc(s[0])+'</b></td><td>'+esc(s[1])+'</td><td>'+esc(s[2])+'</td><td>'+esc(s[3])+'</td></tr>';}).join('');
+ document.getElementById('specTable').innerHTML='<tr><th>Specialisation</th><th>Salary in India (₹ LPA, indicative)</th><th>Top job roles</th><th>Companies that hire</th></tr>'+rows; }
+/* ============ RENDER: specialization details (why-choose / eligibility / careers) ============ */
+function specFeeText(fee){ return fee?('<div class="fee">'+inr(fee)+' <small>total</small></div>'):'<div class="fee">Verify <small>official portal fee</small></div>'; }
+function specCardHTML(k,i){ var entry=SPECIALIZATIONS[k], sp=entry.specs[i], u=UNIS[k];
+ return '<div class="card"><div><span class="badge">'+esc(entry.short||u.short)+'</span><span class="badge g">'+esc(sp.duration||'2 Years')+'</span></div>'+
+ '<h3>'+esc(sp.name)+'</h3>'+specFeeText(sp.fee)+
+ '<div class="kv"><b>Why choose</b><span>'+esc(sp.whyChoose)+'</span><b>Eligibility</b><span>'+esc(sp.eligibility)+'</span></div>'+
+ '<p style="margin-top:10px"><b>Career paths</b></p><div>'+(sp.career||[]).map(function(c){return '<span class="badge g">'+esc(c)+'</span>';}).join('')+'</div>'+
+ '<div class="row"><button class="btn dark sm" onclick="filterUni(\''+k+'\')">See programmes & fees</button><button class="btn wa sm" onclick="shareSpecWA(\''+k+'\','+i+')">WhatsApp this specialisation</button></div></div>'; }
+function renderSpecDetails(){ var q=((document.getElementById('specDetailSearch')||{}).value||'').toLowerCase();
+ var k=(document.getElementById('specDetailUni')||{}).value||'';
+ var shown=0, html='';
+ Object.keys(SPECIALIZATIONS).forEach(function(key){ if(k&&key!==k)return; var entry=SPECIALIZATIONS[key];
+  entry.specs.forEach(function(sp,i){ var hay=(sp.name+' '+sp.whyChoose+' '+sp.eligibility+' '+(sp.career||[]).join(' ')+' '+entry.university).toLowerCase();
+   if(q&&hay.indexOf(q)===-1)return; shown++; html+=specCardHTML(key,i); }); });
+ document.getElementById('specDetailGrid').innerHTML=html;
+ document.getElementById('specDetailCount').textContent=shown+' specialisation'+(shown===1?'':'s')+' shown';
+ document.getElementById('noSpecDetails').style.display=shown?'none':'block'; }
+function clearSpecDetails(){ document.getElementById('specDetailSearch').value=''; document.getElementById('specDetailUni').value=''; renderSpecDetails(); }
+function shareSpecWA(k,i){ var entry=SPECIALIZATIONS[k], sp=entry.specs[i], u=UNIS[k];
+ var txt=sp.name+' — '+entry.university+'\nWhy choose: '+sp.whyChoose+'\nEligibility: '+sp.eligibility+'\nCareer paths: '+(sp.career||[]).join(', ')+'\nFee: '+(sp.fee?inr(sp.fee)+' total':'verify on official portal')+' • Duration: '+(sp.duration||'2 Years')+'\nApply: '+u.apply+'\n— '+counsellor()+', '+brand();
+ window.open(waLink(txt),'_blank'); }
+function renderBrochures(){
+ document.getElementById('brochureList').innerHTML=Object.keys(BROCHURES).map(function(k){var u=UNIS[k];
+  return '<h2>'+esc(u.name)+' <span class="small">('+BROCHURES[k].length+' PDFs)</span></h2><div class="grid">'+BROCHURES[k].map(function(f){
+   var warn=(k==='shoolini')?'<span class="badge r">Compress before GitHub upload (&gt;90 MB)</span>':'';
+   return '<div class="card"><h3 style="font-size:14px">'+esc(f)+'</h3>'+warn+'<div class="row"><a class="btn dark sm" style="text-decoration:none" href="brochures/'+k+'/'+encodeURI(f)+'" target="_blank" rel="noopener">Open / Download</a></div></div>';}).join('')+'</div>';}).join('');
+}
+
+/* ============ LEADS ============ */
+function fillLeadCourses(){ document.getElementById('lCourse').innerHTML=COURSES.map(function(c){return '<option value="'+esc(c.n+' — '+UNIS[c.u].short)+'">'+esc(c.n+' — '+UNIS[c.u].short+' ('+inr(c.fee)+')')+'</option>';}).join(''); }
+function welcomeText(name,course){ return 'Namaste '+name+', welcome to '+brand()+'. I’m '+counsellor()+', your counsellor.\n\nYou enquired about: '+course+'\n\nHere’s the quick plan:\n1) I’ll share the brochure + exact fee breakup\n2) We check eligibility with your marksheets\n3) You apply on the official university portal\n\nWhen is a good 5-minute time to talk today? — '+counsellor(); }
+function addLead(e){ e.preventDefault(); var name=document.getElementById('lName').value.trim(), phone=document.getElementById('lPhone').value.trim(), course=document.getElementById('lCourse').value;
+ leads.unshift({id:Date.now(),name:name,phone:phone,email:document.getElementById('lEmail').value.trim(),course:course,city:document.getElementById('lCity').value.trim(),edu:document.getElementById('lEdu').value,note:document.getElementById('lNote').value.trim(),status:'New',date:new Date().toLocaleString('en-IN')});
+ saveState(); renderLeads(); renderDashboard(); e.target.reset(); fillLeadCourses();
+ window.open(waLink(welcomeText(name,course),'91'+phone),'_blank'); }
+function setLeadStatus(id,st){ var l=leads.filter(function(x){return x.id===id;})[0]; if(l){l.status=st;saveState();renderLeads();} }
+function renderLeads(){
+ if(!leads.length){ document.getElementById('leadTable').innerHTML='<tr><th>Leads</th></tr><tr><td>No leads yet — add an enquiry above; the WhatsApp welcome opens automatically.</td></tr>'; return; }
+ var opts=['New','Pitched','Docs pending','Enrolled','Dropped'];
+ document.getElementById('leadTable').innerHTML='<tr><th>Student</th><th>Course interest</th><th>Status</th><th>Note / date</th><th>WhatsApp</th></tr>'+leads.map(function(l){
+  return '<tr><td><b>'+esc(l.name)+'</b><br>'+esc(l.phone)+(l.email?'<br>'+esc(l.email):'')+(l.city?'<br>'+esc(l.city):'')+'<br><span class="small">'+esc(l.edu||'')+'</span></td><td>'+esc(l.course)+'</td>'+
+  '<td><select onchange="setLeadStatus('+l.id+',this.value)">'+opts.map(function(o){return '<option '+(o===l.status?'selected':'')+'>'+o+'</option>';}).join('')+'</select></td>'+
+  '<td>'+esc(l.note||'')+'<br><span class="small">'+esc(l.date)+'</span></td>'+
+  '<td><a class="btn wa sm" style="text-decoration:none" href="'+waLink(welcomeText(l.name,l.course),'91'+l.phone)+'" target="_blank" rel="noopener"">WhatsApp welcome</a></td></tr>';}).join('');
+}
+function exportLeads(){ if(!leads.length){alert('No leads to export.');return;} var csv='Name,Phone,Email,Course,City,Profile,Status,Note,Date\n'+leads.map(function(l){return [l.name,l.phone,l.email,l.course,l.city,l.edu,l.status,l.note,l.date].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='erp-leads.csv'; a.click(); }
+function clearLeads(){ if(confirm('Delete all saved leads in this browser?')){ leads=[]; saveState(); renderLeads(); renderDashboard(); } }
+
+/* ============ WHATSAPP: templates, rules, simulator ============ */
+function fillTpl(t){ return t.replace(/\{brand\}/g,brand()).replace(/\{counsellor\}/g,counsellor()).replace(/\{shortlist\}/g,function(){var cs=shortlistCourses();return cs.length?cs.map(function(c){return '• '+c.n+' — '+UNIS[c.u].short+' ('+inr(c.fee)+')';}).join('\n'):'(shortlist a course first, then tap this template)';}); }
+var TEMPLATES=[
+ {t:'Welcome message',b:'Namaste {name}, welcome to {brand}. I’m {counsellor}. Share your course/goal and I’ll send fees + brochure in one message.'},
+ {t:'My shortlist',b:'Here is your shortlist from {brand}:\n{shortlist}\nReply with the course name for its brochure.'},
+ {t:'Brochure and fees',b:'Sending your brochure + fee breakup now. Total fee shown on the portal is the payable amount after the current discount — I’ll confirm the semester-wise breakup on call.'},
+ {t:'Follow-up (Day 1 / 3 / 7)',b:'Quick follow-up from {brand} — shall we lock your provisional course today so the Early-Bird discount is applied? A 5-minute call is enough.'},
+ {t:'Admission steps',b:'To confirm your seat: 1) Apply on the official portal 2) Upload marksheets + photo/ID 3) Pay application fee 4) Get enrollment confirmation. I’ll stay on chat till step 4 is done.'},
+ {t:'Scholarship / Early-Bird',b:'Early-Bird benefit is available on select CU & Shoolini programmes this intake (up to 25% per current fee sheets). Tell me your budget and I’ll shortlist within it.'}
+];
+function renderTemplates(){ document.getElementById('templates').innerHTML=TEMPLATES.map(function(x,i){return '<div class="card"><h3>'+esc(x.t)+'</h3><p style="white-space:pre-line">'+esc(x.b)+'</p><div class="row"><a class="btn wa sm" style="text-decoration:none" target="_blank" rel="noopener" href="'+waLink(fillTpl(x.b))+'">Send on WhatsApp</a><button class="btn sec sm" onclick="copyTpl('+i+')">Copy text</button></div></div>';}).join(''); }
+function copyTpl(i){ var t=fillTpl(TEMPLATES[i].b); if(navigator.clipboard)navigator.clipboard.writeText(t); alert('Copied:\n\n'+t); }
+function renderRules(){ document.getElementById('ruleList').innerHTML=rules.map(function(r,i){return '<div class="row" style="border:1px solid #dde4ec;border-radius:8px;padding:8px"><code>'+esc(r.k)+'</code><span style="flex:1;font-size:13px">'+esc(r.v.slice(0,110))+'…</span><button class="btn sec sm" onclick="delRule('+i+')">✕</button></div>';}).join('')||'<p class="small">No rules.</p>'; }
+function addRule(){ var k=document.getElementById('rKey').value.trim().toLowerCase(),v=document.getElementById('rVal').value.trim(); if(!k||!v){alert('Enter keyword and reply.');return;} rules.unshift({k:k,v:v}); saveState(); renderRules(); document.getElementById('rKey').value='';document.getElementById('rVal').value=''; }
+function delRule(i){ rules.splice(i,1); saveState(); renderRules(); }
+function botReply(msg){ var m=msg.toLowerCase(); for(var i=0;i<rules.length;i++){ var parts=rules[i].k.split('|'); for(var j=0;j<parts.length;j++){ if(m.indexOf(parts[j].trim())>-1){ return rules[i].v.replace(/\{brand\}/g,brand()).replace(/\{counsellor\}/g,counsellor()); } } }
+ var hit=COURSES.filter(function(c){return m.indexOf(c.n.toLowerCase())>-1;})[0];
+ if(hit){ return hit.n+' — '+UNIS[hit.u].name+'\nTotal '+inr(hit.fee)+' • '+inr(hit.sem)+'/semester • '+hit.dur+'\n'+UNIS[hit.u].naac+' • UGC-DEB entitled\nReply BROCHURE for the PDF, or APPLY to start.'; }
+ return 'Thanks for your message. I can help with fees, brochures, MBA/BCA options and admission steps.\nTry: “MBA fees”, “BCA brochure”, “Apply” — or reply CALL for a counsellor callback.'; }
+function simSend(){ var inp=document.getElementById('chatIn'); var v=inp.value.trim(); if(!v)return; var box=document.getElementById('chatBox');
+ box.innerHTML+='<div class="bub me">'+esc(v)+'</div>'; inp.value='';
+ setTimeout(function(){ box.innerHTML+='<div class="bub">'+esc(botReply(v))+'</div>'; box.scrollTop=box.scrollHeight; },350); }
+
+/* ============ SPECIALIZATIONS VIEW ============ */
+function renderSpecializations(){
+ var q=(document.getElementById('specSearch2').value||'').toLowerCase();
+ var u=document.getElementById('specUniFilter').value;
+ var c=document.getElementById('specCareerFilter').value;
+ var html='';
+ Object.entries(SPECIALIZATIONS).forEach(function(entry){
+   var uniKey=entry[0], uni=entry[1];
+   if(u && uniKey!==u) return;
+   if(!uni.specs) return;
+   uni.specs.forEach(function(sp){
+     var text=(sp.name+' '+sp.career.join(' ')+' '+sp.whyChoose).toLowerCase();
+     if(q && text.indexOf(q)===-1) return;
+     if(c && sp.career.join(' ').toLowerCase().indexOf(c.toLowerCase())===-1) return;
+     html+='<div class="accordion-item">'
+       +'<button class="accordion-trigger" aria-expanded="false">'
+       +'<span><b>'+esc(sp.name)+'</b> — '+esc(uni.university)+'</span>'
+       +'<span class="badge">'+esc(uni.short)+'</span>'
+       +'<svg class="accordion-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>'
+       +'</button>'
+       +'<div class="accordion-content">'
+       +'<div class="accordion-content-inner">'
+       +'<div class="kv"><b>Why Choose</b><span>'+esc(sp.whyChoose)+'</span></div>'
+       +'<div class="kv"><b>Eligibility</b><span>'+esc(sp.eligibility)+'</span></div>'
+       +'<div class="kv"><b>Career Paths</b><span>'+esc(sp.career.join(', '))+'</span></div>'
+       +'<div class="kv"><b>Total Fee</b><span>'+(sp.fee?inr(sp.fee):'Verify on official portal')+'</span></div>'
+       +'<div class="kv"><b>Duration</b><span>'+esc(sp.duration)+'</span></div>'
+       +'<div class="row" style="margin-top:12px">'
+       +'<a class="btn dark sm" href="'+(UNIS[uniKey]?UNIS[uniKey].apply:'#')+'" target="_blank" rel="noopener">Apply at '+(UNIS[uniKey]?UNIS[uniKey].short:'University')+'</a>'
+       +'<button class="btn sec sm" onclick="shareSpecWA(\''+uniKey+'\',\''+esc(sp.name)+'\')">WhatsApp this spec</button>'
+       +'</div>'
+       +'</div>'
+       +'</div>'
+       +'</div>';
+   });
+ });
+ document.getElementById('specsAccordion').innerHTML=html||'<p class="note">No specialisations match your filters.</p>';
+ // Accordion logic
+ document.querySelectorAll('.accordion-trigger').forEach(function(btn){
+   btn.addEventListener('click',function(){
+     var expanded=btn.getAttribute('aria-expanded')==='true';
+     btn.setAttribute('aria-expanded',!expanded);
+     var content=btn.nextElementSibling;
+     content.dataset.state=expanded?'closed':'open';
+   });
+ });
+ // Populate uni filter
+ var sel=document.getElementById('specUniFilter');
+ if(sel.options.length<=1){
+   Object.entries(SPECIALIZATIONS).forEach(function(entry){
+     var k=entry[0], v=entry[1];
+     var opt=document.createElement('option');
+     opt.value=k; opt.textContent=v.university;
+     sel.appendChild(opt);
+   });
+ }
+}
+
+function shareSpecWA(uniKey, specName){
+ var u=UNIS[uniKey];
+ var spec=SPECIALIZATIONS[uniKey]?.specs?.find(function(s){return s.name===specName;});
+ if(!spec) return;
+ var txt=specName+' at '+u.name+'\n\nWhy: '+spec.whyChoose+'\nEligibility: '+spec.eligibility+'\nCareers: '+spec.career.join(', ')+'\nFee: '+(spec.fee?inr(spec.fee):'Check portal')+'\nApply: '+u.apply+'\n— '+counsellor()+', '+brand();
+ window.open(waLink(txt),'_blank');
+}
+
+/* ============ INIT ============ */
+(function init(){
+ var fu=document.getElementById('fUni'); Object.keys(UNIS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=UNIS[k].name; fu.appendChild(o); });
+ var su=document.getElementById('specDetailUni'); if(su){ Object.keys(SPECIALIZATIONS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=SPECIALIZATIONS[k].university; su.appendChild(o); }); }
+ document.getElementById('globalSearch').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('fText').value=e.target.value; showView('courses'); renderCourses(); } });
+ document.getElementById('fText').addEventListener('input',renderCourses);
+ ['fUni','fLevel'].forEach(function(id){ document.getElementById(id).addEventListener('change',renderCourses); });
+ document.getElementById('fFee').addEventListener('input',renderCourses);
+ // Specializations view listeners
+ document.getElementById('specSearch2')?.addEventListener('input',renderSpecializations);
+ document.getElementById('specUniFilter')?.addEventListener('change',renderSpecializations);
+ document.getElementById('specCareerFilter')?.addEventListener('change',renderSpecializations);
+ applySettingsUI(); renderDashboard(); renderUniversities(); renderCourses(); renderCompare(); renderSpecs(); renderSpecDetails(); renderBrochures(); fillLeadCourses(); renderLeads(); renderTemplates(); renderRules(); updateCounts();
+ renderSpecializations();
+})();
+</script>
+</body>
+</html>
